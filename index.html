@@ -755,6 +755,25 @@ table.sc-table{ min-width:760px; } .sh-wrap{ min-width:0; max-width:100%; } .sh-
 .wx-panel{ background:var(--surface,#fff); border:1px solid var(--border,#d8dee6); border-radius:10px; margin-bottom:12px; } .wx-panel>summary{ cursor:pointer; padding:10px 14px; display:flex; align-items:center; gap:14px; list-style:none; font-weight:600; } .wx-panel>summary::-webkit-details-marker{ display:none; } .wx-panel>summary::before{ content:'\25B8'; font-size:12px; order:-1; } .wx-panel[open]>summary::before{ content:'\25BE'; } .wx-panel .wx-sum{ font-weight:400; font-size:12px; color:var(--ink-muted); } .wx-panel-in{ padding:4px 14px 12px; }
 
   .wx-alert{ background:#b4322a; } .wx-watch{ background:#d9822b; } .wx-low{ background:#c9a227; color:#2a2200 !important; } .wx-clear{ background:#4f8a63; } .wx-none-p{ background:#7a8696; }
+
+  .dr-bar{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:6px 0 4px; } .dr-bar select{ font:inherit; font-size:12.5px; padding:5px 8px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--ink); }
+  #dr-note{ font-size:12px; color:var(--ink-muted); margin:2px 2px 10px; }
+  .dr-sal{ font-size:13px; color:var(--ink-muted); font-style:italic; margin:4px 2px 10px; }
+  .dr-syn{ display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start; margin-bottom:10px; } .dr-syn p{ margin:0 0 8px; color:var(--ink); line-height:1.5; } .dr-head{ margin:0 0 8px; font-size:17px; line-height:1.3; }
+  .dr-badge{ color:#fff; border-radius:10px; padding:10px 14px; text-align:center; min-width:112px; } .dr-badge small{ display:block; font-size:9.5px; letter-spacing:.08em; text-transform:uppercase; opacity:.9; } .dr-badge b{ display:block; font-size:24px; line-height:1.15; } .dr-badge span{ font-size:11px; letter-spacing:.04em; text-transform:uppercase; opacity:.92; }
+  .dr-kpis{ display:grid; grid-template-columns:repeat(7,1fr); gap:8px; margin:0 0 12px; } .dr-kpi{ background:var(--surface-alt); border:1px solid var(--border); border-radius:10px; padding:9px 11px; } .dr-kpi b{ display:block; font-size:21px; line-height:1.15; } .dr-kpi span{ font-size:10.5px; color:var(--ink-muted); text-transform:uppercase; letter-spacing:.04em; }
+  .dr-kpi.r b{ color:#b4322a; } .dr-kpi.o b{ color:#c26a12; } .dr-kpi.y b{ color:#9a7a0a; } .dr-kpi.g b{ color:#3c7a4c; } .dr-kpi.a b{ color:var(--accent); }
+  .dr-two{ display:grid; grid-template-columns:1.35fr 1fr; gap:12px; } .dr-two-b{ margin-top:12px; grid-template-columns:1.6fr 1fr; }
+  .dr-card{ border:1px solid var(--border); border-radius:10px; background:var(--surface-alt); overflow:hidden; } .dr-card>h4{ margin:0; padding:9px 12px; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-muted); border-bottom:1px solid var(--border); } .dr-pad{ padding:10px 12px; }
+  .dr-tl{ display:grid; gap:3px; align-items:center; font-size:11px; } .dr-tl .h{ text-align:center; color:var(--ink-muted); font-size:10px; } .dr-tl .n{ font-weight:600; font-size:12px; padding-right:6px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .dr-tl .n small{ display:block; font-weight:400; color:var(--ink-muted); font-size:10.5px; } .dr-tl .c{ height:24px; border-radius:4px; background:var(--border-soft); display:flex; align-items:center; justify-content:center; font-size:9.5px; font-weight:700; color:#0b0f13; }
+  .dr-leg{ display:flex; gap:12px; flex-wrap:wrap; margin-top:10px; font-size:11px; color:var(--ink-muted); } .dr-leg i{ display:inline-block; width:11px; height:11px; border-radius:3px; vertical-align:-2px; margin-right:4px; }
+  .dr-ul{ list-style:none; margin:0; padding:0; } .dr-ul li{ display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-top:1px solid var(--border); } .dr-ul li:first-child{ border-top:0; padding-top:0; }
+  .dr-ic{ flex:none; width:26px; height:26px; border-radius:7px; background:var(--surface); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:14px; } .dr-tx b{ display:block; font-size:13px; } .dr-tx span{ display:block; font-size:12.5px; color:var(--ink-muted); } .dr-go{ margin-left:auto; flex:none; white-space:nowrap; padding:5px 10px; }
+  .dr-mix{ display:flex; height:8px; min-width:110px; border-radius:4px; overflow:hidden; background:var(--border-soft); margin-bottom:3px; } .dr-mix i{ display:block; height:100%; }
+  .dr-board{ width:100% !important; min-width:0 !important; table-layout:fixed; border-collapse:collapse; font-size:13px; } .dr-board td:last-child{ width:3.2em; } .dr-board td{ padding:6px 2px; border-bottom:1px solid var(--border); } .dr-board tr:last-child td{ border-bottom:0; } .dr-board td:last-child{ text-align:right; }
+  .dr-ols{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; } .dr-ol h5{ margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-muted); } .dr-ol-n{ margin-bottom:4px; }
+  .dr-foot{ font-size:11.5px; color:var(--ink-muted); margin:10px 2px 0; }
+  @media (max-width:900px){ .dr-kpis{ grid-template-columns:repeat(3,1fr); } .dr-two,.dr-two-b,.dr-syn{ grid-template-columns:1fr; } }
   .wx-pill{ display:inline-block; padding:3px 11px; border-radius:999px; font-size:11.5px; font-weight:700; color:#fff; white-space:nowrap; } .wx-pill.wx-none{ background:#7a8696; } .wx-pill.wx-low{ color:#2a2200; }
   .wx-table{ width:100%; border-collapse:separate; border-spacing:0; background:var(--surface); } .wx-sub{ font-size:11px; color:var(--ink-muted); white-space:nowrap; } .wx-al{ display:inline-block; padding:2px 8px; border-radius:6px; font-size:11.5px; font-weight:600; color:#fff; margin:1px 4px 1px 0; } .wx-al.alert{ background:#b4322a; } .wx-al.watch{ background:#d9822b; } .wx-table a{ color:var(--accent-ink); text-decoration:none; }
   textarea.sh-in.sh-notes{ width:100%; min-width:220px; resize:vertical; line-height:1.35; } input.sh-in::placeholder, textarea.sh-in::placeholder{ color:#7a8696 !important; -webkit-text-fill-color:#7a8696; opacity:1; } input.sh-in:focus{ outline:2px solid #1e3a5f; outline-offset:0; } table.sh-table input.sh-in,textarea.sh-in{ width:92px; box-sizing:border-box; background:#fff !important; color:#14202e !important; -webkit-text-fill-color:#14202e; color-scheme:light; border:1px solid #9aa7b6; border-radius:6px; padding:4px 6px; font-size:12.5px; font-family:inherit; } table.sh-table input.sh-pn{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -1224,6 +1243,20 @@ td.map-cell{ width:60px; text-align:center; }
 
 <div id="view-contracted" hidden>
   <div class="vc-wrap">
+    <details class="wx-panel dr-panel" id="dr-panel" open>
+      <summary><span class="wx-ttl">Daily Snow Brief</span><span class="wx-sum" id="dr-sum">Not built yet</span></summary>
+      <div class="wx-panel-in">
+        <div class="dr-bar">
+          <label style="font-size:11px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.04em;">Brief covers
+            <select id="dr-win"><option value="today">Rest of today</option><option value="next24">Next 24 hours</option><option value="tomorrow">Tomorrow</option></select></label>
+          <button type="button" class="ct-btn" id="dr-refresh" style="margin-left:auto">Refresh</button>
+          <button type="button" class="ct-btn" id="dr-copy" title="Copy a plain-text version to paste into an email or text">Copy summary</button>
+          <button type="button" class="ct-btn" id="dr-print" title="Open a print-ready copy (save as PDF from the print dialog)">Print / PDF</button>
+        </div>
+        <div id="dr-note"></div>
+        <div id="dr-body"><div class="sh-empty">Building the brief&hellip;</div></div>
+      </div>
+    </details>
     <details class="wx-panel" id="wx-panel">
       <summary><span class="wx-ttl">&#9729; Weather &mdash; 48-hour snow/ice outlook</span><span class="wx-sum" id="wx-sum">Not checked yet</span></summary>
       <div class="wx-panel-in">
@@ -7482,6 +7515,21 @@ td.map-cell{ width:60px; text-align:center; }
     });
     return out;
   }
+  // hourly buckets (49 hours from the top of the hour we checked) so the Daily Snow Brief can slice any window
+  const WX_HN = WX_HOURS + 1;
+  function wxNwsHours(props, H0){
+    const out = { snow: new Array(WX_HN).fill(0), ice: new Array(WX_HN).fill(0), temp: new Array(WX_HN).fill(null) };
+    const spread = (prop, key, conv, avg) => ((prop && prop.values) || []).forEach(v => {
+      const parts = String(v.validTime || '').split('/'), s = Date.parse(parts[0]); if (isNaN(s)) return;
+      const e = s + wxDurMs(parts[1]), val = Number(v.value); if (isNaN(val) || v.value === null) return;
+      for (let k = Math.max(0, Math.floor((s - H0) / 3600000)); k < WX_HN; k++){
+        const a = H0 + k * 3600000, lo = Math.max(a, s), hi = Math.min(a + 3600000, e); if (a >= e) break; if (hi <= lo) continue;
+        if (avg) out[key][k] = conv(val); else out[key][k] += conv(val) * (hi - lo) / (e - s);
+      }
+    });
+    spread(props.snowfallAmount, 'snow', x => x / 25.4); spread(props.iceAccumulation, 'ice', x => x / 25.4); spread(props.temperature, 'temp', x => x * 9 / 5 + 32, true);
+    return out;
+  }
   function wxNwsSummary(props, t0, t1){
     const sum = p => wxIntervals(props[p], t0, t1).reduce((a, i) => a + (Number(i.value) || 0) * i.frac, 0);
     const snow = wxIntervals(props.snowfallAmount, t0, t1), ice = wxIntervals(props.iceAccumulation, t0, t1);
@@ -7490,12 +7538,18 @@ td.map-cell{ width:60px; text-align:center; }
     const temps = wxIntervals(props.temperature, t0, t1).map(i => Number(i.value)).filter(v => !isNaN(v));
     const types = new Set(); wxIntervals(props.weather, t0, t1).forEach(i => (Array.isArray(i.value) ? i.value : []).forEach(w => { if (w && w.weather && w.coverage !== 'slight_chance') types.add(w.weather); }));
     if (!firsts.length) wxIntervals(props.weather, t0, t1).forEach(i => { if (Array.isArray(i.value) && i.value.some(w => w && /snow|sleet|freezing|ice/.test(w.weather || ''))) firsts.push(Math.max(i.s, t0)); });
-    return { snowIn: sum('snowfallAmount') / 25.4, iceIn: sum('iceAccumulation') / 25.4, pop, minF: temps.length ? Math.min(...temps) * 9 / 5 + 32 : null, first: firsts.length ? Math.min(...firsts) : null, types: [...types] };
+    const hr = wxNwsHours(props, Math.floor(t0 / 3600000) * 3600000);
+    return { hr, snowIn: sum('snowfallAmount') / 25.4, iceIn: sum('iceAccumulation') / 25.4, pop, minF: temps.length ? Math.min(...temps) * 9 / 5 + 32 : null, first: firsts.length ? Math.min(...firsts) : null, types: [...types] };
   }
   function wxOmSummary(h, t0, t1){
-    let snow = 0, ice = 0, pop = 0, minF = null, first = null; const types = new Set();
+    let snow = 0, ice = 0, pop = 0, minF = null, first = null, past24 = 0, sawPast = false; const types = new Set();
+    const H0 = Math.floor(t0 / 3600000) * 3600000, hr = { snow: new Array(WX_HN).fill(0), ice: new Array(WX_HN).fill(0), temp: new Array(WX_HN).fill(null) };
     (h.time || []).forEach((tm, i) => {
-      const t = Date.parse(tm + ':00Z'.slice(tm.length > 16 ? 3 : 0)); if (isNaN(t) || t < t0 - 3600000 + 1 || t >= t1) return;
+      const t = Date.parse(tm + ':00Z'.slice(tm.length > 16 ? 3 : 0)); if (isNaN(t)) return;
+      if (t > t0 - 24 * 3600000 && t <= H0 + 3600000 - 1){ if (t <= t0) { past24 += Number(h.snowfall && h.snowfall[i]) || 0; sawPast = true; } }
+      { const k = Math.round((t - H0) / 3600000); const sn0 = Number(h.snowfall && h.snowfall[i]) || 0, pr0 = Number(h.precipitation && h.precipitation[i]) || 0, c0 = Number(h.weather_code && h.weather_code[i]); const tf0 = Number(h.temperature_2m && h.temperature_2m[i]);
+        if (k - 1 >= 0 && k - 1 < WX_HN){ hr.snow[k - 1] += sn0; if ([56, 57, 66, 67].includes(c0)) hr.ice[k - 1] += pr0; } if (k >= 0 && k < WX_HN && !isNaN(tf0)) hr.temp[k] = tf0; }
+      if (t < t0 - 3600000 + 1 || t >= t1) return;
       const sn = Number(h.snowfall && h.snowfall[i]) || 0, pr = Number(h.precipitation && h.precipitation[i]) || 0, code = Number(h.weather_code && h.weather_code[i]);
       const fz = [56, 57, 66, 67].includes(code), sl = [71, 73, 75, 77, 85, 86].includes(code);
       snow += sn; if (fz) { ice += pr; types.add('freezing_rain'); } if (sl || sn > 0) types.add('snow');
@@ -7503,7 +7557,7 @@ td.map-cell{ width:60px; text-align:center; }
       const tf = Number(h.temperature_2m && h.temperature_2m[i]); if (!isNaN(tf)) minF = minF === null ? tf : Math.min(minF, tf);
       if ((sn > 0 || fz) && first === null) first = Math.max(t, t0);
     });
-    return { snowIn: snow, iceIn: ice, pop, minF, first, types: [...types] };
+    return { hr, past24: sawPast ? past24 : null, snowIn: snow, iceIn: ice, pop, minF, first, types: [...types] };
   }
   const WX_RANK = { alert: 3, watch: 2, low: 1, clear: 0 };
   const WX_LABEL = { alert: 'High', watch: 'Watch', low: 'Low', clear: 'Clear' };
@@ -7566,7 +7620,7 @@ td.map-cell{ width:60px; text-align:center; }
       const oms = {}; const zl = zips.filter(z => coords[z]); done = 0;
       const chunks = []; for (let i = 0; i < zl.length; i += 40) chunks.push(zl.slice(i, i + 40));
       await wxPool(chunks, 2, async ch => {
-        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + ch.map(z => coords[z][0]).join(',') + '&longitude=' + ch.map(z => coords[z][1]).join(',') + '&hourly=snowfall,precipitation,weather_code,precipitation_probability,temperature_2m&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=GMT&forecast_days=3';
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=' + ch.map(z => coords[z][0]).join(',') + '&longitude=' + ch.map(z => coords[z][1]).join(',') + '&hourly=snowfall,precipitation,weather_code,precipitation_probability,temperature_2m&temperature_unit=fahrenheit&precipitation_unit=inch&timezone=GMT&past_days=1&forecast_days=3';
         try { const j = await wxJson(url); const arr = Array.isArray(j) ? j : [j]; arr.forEach((o, i) => { if (ch[i] && o.hourly) oms[ch[i]] = wxOmSummary(o.hourly, t0, t1); }); }
         catch(e){ errors.push('Open-Meteo: ' + e.message); }
       });
@@ -7584,7 +7638,7 @@ td.map-cell{ width:60px; text-align:center; }
   const wxFmtT = t => { if (!t) return '—'; const d = new Date(t); return d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric' }); };
   const wxIn = v => v >= 0.05 ? v.toFixed(1) + '"' : v > 0 ? 'trace' : '—';
   const wxIce = v => v >= 0.005 ? v.toFixed(2) + '"' : '—';
-  function wxRender(){ wxRender0(); wxSummary(); }
+  function wxRender(){ wxRender0(); wxSummary(); try { drRender(); } catch(e){ try { console.error('Daily brief', e); } catch(_){} } }
   function wxSummary(){
     const el = document.getElementById('wx-sum'); if (!el) return;
     if (wxState === 'loading'){ el.className = 'wx-sum'; el.textContent = 'Checking…'; return; }
@@ -7592,6 +7646,290 @@ td.map-cell{ width:60px; text-align:center; }
     if (wxState === 'idle' || !window.__wxCounts){ el.className = 'wx-sum'; el.textContent = 'Not checked yet'; return; }
     const c = window.__wxCounts; el.className = 'wx-sum on';
     el.innerHTML = `<span class="wx-pill wx-alert">${c.alert} High</span> <span class="wx-pill wx-watch">${c.watch} Watch</span> <span class="wx-pill wx-low">${c.low} Low</span>`;
+  }
+  // ---------- Daily Snow Report (top of the Service tab): plain-English synopsis built from the same NWS + Open-Meteo pull ----------
+  const DR_H = 3600000, DR_KEY = 'fdiDrWinV1', DR_COL = { alert: '#b4322a', watch: '#d9822b', low: '#c9a227', clear: '#4f8a63', none: '#7a8696' };
+  let drWin = (() => { const v = wxLs(DR_KEY, 'today'); return ['today', 'next24', 'tomorrow'].includes(v) ? v : 'today'; })();
+  const drMed = a => { a = a.filter(v => v !== null && v !== undefined && !isNaN(v)).sort((x, y) => x - y); if (!a.length) return null; const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
+  const drIn = v => v === null || v === undefined ? '—' : v >= 0.95 ? (Math.round(v * 10) / 10) + '"' : v >= 0.05 ? v.toFixed(1) + '"' : v > 0 ? 'a trace' : '0"';
+  const drT = t => { if (!t) return '—'; const d = new Date(t), same = d.toDateString() === new Date().toDateString(); const h = d.toLocaleTimeString('en-US', { hour: 'numeric' }); return same ? h : d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + h; };
+  const drSpan = (st, en, w) => !st ? '—' : drT(st) + ' → ' + (en >= w.H0 + w.b * DR_H - 1 ? 'still going at ' + drT(w.H0 + w.b * DR_H) : drT(en));
+  const drList = (a, max) => { a = a.slice(); max = max || 4; if (a.length > max){ const n = a.length - (max - 1); a = a.slice(0, max - 1).concat([n + ' more']); } return a.length <= 1 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; };
+  const drPl = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  function drWindow(mode){
+    const H0 = Math.floor(((wxWin && wxWin[0]) || Date.now()) / DR_H) * DR_H, max = WX_HOURS + 1;
+    const cur = Math.max(0, Math.min(max - 1, Math.floor((Date.now() - H0) / DR_H)));
+    const mid = new Date(); mid.setHours(24, 0, 0, 0); const midIdx = Math.ceil((mid.getTime() - H0) / DR_H);
+    let a, b, word;
+    if (mode === 'tomorrow'){ a = Math.min(Math.max(midIdx, 0), max - 1); b = Math.min(a + 24, max); word = 'tomorrow'; }
+    else if (mode === 'next24'){ a = cur; b = Math.min(cur + 24, max); word = 'over the next 24 hours'; }
+    else { a = cur; b = Math.max(cur + 1, Math.min(midIdx, max)); word = 'today'; }
+    return { mode, a, b, H0, word, label: drT(H0 + a * DR_H) + ' → ' + drT(H0 + b * DR_H) };
+  }
+  // one site, one window: totals, timing, lows, risk level
+  function drSite(res, w, trigger){
+    const nh = res && res.nws && res.nws.hr, oh = res && res.om && res.om.hr;
+    if (!nh && !oh) return { has: false, level: 'none' };
+    const sl = (h, k) => h ? h[k].slice(w.a, w.b) : null, sum = a => a ? a.reduce((x, y) => x + y, 0) : 0;
+    const ns = sl(nh, 'snow'), os = sl(oh, 'snow'), ni = sl(nh, 'ice'), oi = sl(oh, 'ice');
+    const nSnow = sum(ns), oSnow = sum(os);
+    const snowS = (os && (!ns || oSnow > nSnow)) ? os : ns, snow = Math.max(nSnow, oSnow);
+    const iceS = (oi && (!ni || sum(oi) > sum(ni))) ? oi : ni, ice = Math.max(sum(ni), sum(oi));
+    let first = -1, last = -1, trig = -1, cum = 0, low = null;
+    snowS.forEach((v, i) => { if (v >= 0.03 || (iceS && iceS[i] >= 0.003)){ if (first < 0) first = i; last = i; } cum += v; if (trig < 0 && cum >= trigger) trig = i; });
+    [nh, oh].forEach(h => { if (h) h.temp.slice(w.a, w.b).forEach(v => { if (v !== null && v !== undefined) low = low === null ? v : Math.min(low, v); }); });
+    let level = 'clear';
+    if (snow > 0.05 || ice > 0.005) level = 'low';
+    if (snow >= 0.5 || ice >= 0.01) level = 'watch';
+    if (snow >= trigger || ice >= 0.10) level = 'alert';
+    ((res && res.alerts) || []).forEach(a => { const l = wxAlertLevel(a.event); if (WX_RANK[l] > WX_RANK[level]) level = l; });
+    return { has: true, past: res && res.om && typeof res.om.past24 === 'number' ? res.om.past24 : null, snow, nSnow: ns ? nSnow : null, oSnow: os ? oSnow : null, ice, rate: snowS, low, level,
+      start: first < 0 ? null : w.H0 + (w.a + first) * DR_H, end: last < 0 ? null : w.H0 + (w.a + last + 1) * DR_H, trigT: trig < 0 ? null : w.H0 + (w.a + trig + 1) * DR_H };
+  }
+  const DR_OPEN = ['Requested', 'Dispatched', 'Vendor Replied', 'On Site'];
+  function drCompute(mode){
+    const trigger = Number((document.getElementById('wx-trigger') || {}).value || 2);
+    const w = drWindow(mode || drWin), open = new Map();
+    ctReqs.forEach(q => { if (DR_OPEN.includes(q.status)){ const k = normStore(q.store); if (!open.has(k)) open.set(k, []); open.get(k).push(q); } });
+    const list = wxSites().map(r => { const res = wxResults.get(normStore(r.store)) || null; return { r, res, st: drSite(res, w, trigger), reqs: open.get(normStore(r.store)) || [] }; });
+    const counts = { alert: 0, watch: 0, low: 0, clear: 0, none: 0 }; list.forEach(x => counts[x.st.level]++);
+    const byReg = new Map(); list.forEach(x => { const k = x.r.region || 'No region'; if (!byReg.has(k)) byReg.set(k, []); byReg.get(k).push(x); });
+    const regions = [...byReg].map(([name, xs]) => {
+      const c = { alert: 0, watch: 0, low: 0, clear: 0, none: 0 }; xs.forEach(x => c[x.st.level]++);
+      const d = xs.filter(x => x.st.has), wet = d.filter(x => x.st.start);
+      const len = Math.max(0, ...d.map(x => x.st.rate.length));
+      const mean = Array.from({ length: len }, (_, i) => d.length ? d.reduce((s, x) => s + (x.st.rate[i] || 0), 0) / d.length : 0);
+      const alerts = new Map(); d.forEach(x => ((x.res && x.res.alerts) || []).forEach(a => alerts.set(a.event, (alerts.get(a.event) || new Set()).add(normStore(x.r.store)))));
+      const lows = d.map(x => x.st.low).filter(v => v !== null);
+      return { name, xs, c, n: xs.length, past: drMed(d.map(x => x.st.past)), pastMax: Math.max(0, ...d.map(x => x.st.past || 0)), snow: drMed(d.map(x => x.st.snow)), nws: drMed(d.map(x => x.st.nSnow)), om: drMed(d.map(x => x.st.oSnow)),
+        start: drMed(wet.map(x => x.st.start)), end: drMed(wet.map(x => x.st.end)), trig: drMed(d.map(x => x.st.trigT)), low: lows.length ? Math.min(...lows) : null,
+        mean, alerts, open: xs.reduce((s, x) => s + x.reqs.length, 0), disp: xs.reduce((s, x) => s + x.reqs.filter(q => q.status !== 'Requested').length, 0), maxSnow: Math.max(0, ...d.map(x => x.st.snow)) };
+    }).sort((a, b) => b.c.alert - a.c.alert || b.c.watch - a.c.watch || (b.snow || 0) - (a.snow || 0) || a.name.localeCompare(b.name));
+    return { w, trigger, list, counts, regions };
+  }
+  function drNarrate(D){
+    const { w, trigger, list, counts, regions } = D, now = Date.now();
+    const top = counts.alert ? 'alert' : counts.watch ? 'watch' : counts.low ? 'low' : 'clear';
+    const hitKey = top === 'alert' ? 'alert' : top === 'watch' ? 'watch' : 'low';
+    const hit = regions.filter(g => g.c[hitKey] > 0), quiet = regions.filter(g => !g.c.alert && !g.c.watch && !g.c.low && g.c.clear > 0);
+    const badge = { alert: ['HIGH', 'plow-level snow'], watch: ['WATCH', 'possible snow'], low: ['LOW', 'light snow only'], clear: ['CLEAR', 'quiet'] }[top];
+    let head;
+    if (!list.length) head = 'No sites to report on yet.';
+    else if (counts.none === list.length) head = 'No forecast data for these sites yet.';
+    else if (top === 'alert') head = 'Plow-level snow in ' + drList(hit.map(g => g.name)) + (quiet.length ? '; quiet in ' + drList(quiet.map(g => g.name)) : '') + '.';
+    else if (top === 'watch') head = 'Watch for snow in ' + drList(hit.map(g => g.name)) + ', but nothing at plow level (' + trigger + '") yet.';
+    else if (top === 'low') head = 'Only light snow possible in ' + drList(hit.map(g => g.name)) + '; nothing near plow level.';
+    else head = 'Quiet ' + w.word + ': no snow or ice expected at your sites.';
+    const paras = [];
+    const pastRegs = regions.filter(g => g.past !== null).sort((a, b) => b.past - a.past);
+    const pastSites = list.filter(x => x.st.past !== null);
+    let last24 = null;
+    if (pastSites.length){
+      const mx = pastSites.reduce((m, x) => x.st.past > m.st.past ? x : m, pastSites[0]), typ = drMed(pastSites.map(x => x.st.past));
+      last24 = { typ, mx, regs: pastRegs.filter(g => g.past >= 0.05).slice(0, 4) };
+      if (mx.st.past >= 0.05) paras.push(`Last 24 hours: snow fell on ${pastSites.filter(x => x.st.past >= 0.05).length} of your ${pastSites.length === 1 ? 'site' : 'sites'}, up to ${drIn(mx.st.past)} at ${mx.r.store}${mx.r.region ? ' (' + mx.r.region + ')' : ''}. These are model estimates, not gauge readings.`);
+      else paras.push('Last 24 hours: no measurable snow at your sites (model estimate).');
+    }
+    const heavy = (top === 'alert' ? regions.filter(g => g.c.alert > 0) : hit).slice(0, 3);
+    if (top !== 'clear' && heavy.length) paras.push('Incoming: ' + heavy.map(g => `${g.name} (about ${drIn(g.snow)}${g.start ? ', ' + drSpan(g.start, g.end, w) : ''})`).join('; ') + '.');
+    const affected = list.filter(x => x.st.has && x.st.level !== 'clear' && x.st.low !== null);
+    if (affected.length){
+      const lo = Math.round(Math.min(...affected.map(x => x.st.low))), hi = Math.round(Math.max(...affected.map(x => x.st.low)));
+      paras.push(`Temps at affected sites bottom out at ${lo === hi ? lo : lo + '–' + hi}°F` + (lo <= 32 ? ', so expect refreezing. Plan to salt after the last push.' : '.'));
+    }
+    const dis = hit.map(g => ({ g, n: g.nws, m: g.om })).filter(x => x.n !== null && x.m !== null && Math.abs(x.n - x.m) >= 1.5 && Math.max(x.n, x.m) >= 1.5 * Math.max(0.1, Math.min(x.n, x.m))).sort((a, b) => Math.abs(b.n - b.m) - Math.abs(a.n - a.m))[0];
+    if (dis) paras.push(`NWS and the model disagree in ${dis.g.name} (NWS ${drIn(dis.n)} vs model ${drIn(dis.m)}), so plan for the high end.`);
+    const ice = list.filter(x => x.st.has && x.st.ice >= 0.01);
+    if (ice.length) paras.push(`Ice is possible at ${drPl(ice.length, 'site')} (up to ${Math.max(...ice.map(x => x.st.ice)).toFixed(2)}" of freezing rain).`);
+    const ev = new Map(); list.forEach(x => ((x.res && x.res.alerts) || []).forEach(a => { if (!ev.has(a.event)) ev.set(a.event, new Set()); ev.get(a.event).add(normStore(x.r.store)); }));
+    const evs = [...ev].sort((a, b) => b[1].size - a[1].size);
+    const alertSites = new Set(); ev.forEach(s => s.forEach(k => alertSites.add(k)));
+    if (evs.length) paras.push(`NWS has ${drList(evs.slice(0, 3).map(e => e[0]))} active for ${alertSites.size} of your ${alertSites.size === 1 ? 'site' : 'sites'}.`);
+    // what to expect
+    const bullets = [];
+    const trigRegs = regions.filter(g => g.trig && g.c.alert > 0).sort((a, b) => a.trig - b.trig);
+    if (trigRegs.length) bullets.push({ i: '&#9200;', t: `Plow trigger (${trigger}") reached ${drT(trigRegs[0].trig) === drT(trigRegs[trigRegs.length - 1].trig) ? 'around ' + drT(trigRegs[0].trig) : 'between ' + drT(trigRegs[0].trig) + ' and ' + drT(trigRegs[trigRegs.length - 1].trig)}`, d: trigRegs.map(g => `${g.name} ~${drT(g.trig)}`).slice(0, 5).join(' · ') });
+    let pk = null; regions.forEach(g => g.mean.forEach((v, i) => { if (!pk || v > pk.v) pk = { v, i, g }; }));
+    if (pk && pk.v >= 0.1){
+      let s = pk.i, e = pk.i; const th = pk.v * 0.6; while (s > 0 && pk.g.mean[s - 1] >= th) s--; while (e < pk.g.mean.length - 1 && pk.g.mean[e + 1] >= th) e++;
+      bullets.push({ i: '&#10052;', t: `Heaviest snow ${drT(w.H0 + (w.a + s) * DR_H)} → ${drT(w.H0 + (w.a + e + 1) * DR_H)}`, d: `Up to ${pk.v.toFixed(1)}" an hour in ${pk.g.name} (average across its sites).` });
+    }
+    const cold = list.filter(x => x.st.has && x.st.level !== 'clear' && x.st.low !== null && x.st.low <= 32);
+    if (cold.length){ const cr = [...new Set(cold.map(x => x.r.region || 'No region'))]; bullets.push({ i: '&#129474;', t: 'Salt after the last push', d: `${drPl(cold.length, 'affected site')} drop to ${Math.round(Math.min(...cold.map(x => x.st.low)))}°F or below, so wet pavement refreezes. ${drList(cr, 3)}.` }); }
+    if (ice.length) bullets.push({ i: '&#127783;', t: 'Ice risk', d: `${drList([...new Set(ice.map(x => x.r.region || 'No region'))], 3)}: up to ${Math.max(...ice.map(x => x.st.ice)).toFixed(2)}" of ice.` });
+    if (evs.length) bullets.push({ i: '&#9888;', t: 'NWS alerts in effect', d: evs.slice(0, 3).map(e => `${e[0]} (${drPl(e[1].size, 'site')})`).join(' · ') });
+    if (quiet.length && top !== 'clear') { const mx = Math.max(...quiet.map(g => g.maxSnow)); bullets.push({ i: '&#9728;', t: 'Quiet: ' + drList(quiet.map(g => g.name), 4), d: mx >= 0.05 ? `Under ${Math.max(1, Math.ceil(mx * 2) / 2)}" at any site. No action expected.` : 'No snow expected. No action needed.' }); }
+    if (w.mode === 'today'){
+      const tm = drCompute('tomorrow'); const nw = tm.list.filter(x => x.st.level === 'alert' && (list.find(y => normStore(y.r.store) === normStore(x.r.store)) || { st: {} }).st.level !== 'alert');
+      if (nw.length) bullets.push({ i: '&#128197;', t: 'Heads-up for tomorrow', d: `${drPl(nw.length, 'more site')} reach plow level tomorrow (${drList([...new Set(nw.map(x => x.r.region || 'No region'))], 3)}).` });
+    }
+    if (!bullets.length) bullets.push({ i: '&#10003;', t: top === 'clear' ? 'Nothing to plan for' : 'Nothing at plow level', d: top === 'clear' ? 'No snow or ice in this window.' : 'Light amounts only. Keep an eye on the forecast.' });
+    // needs attention
+    const att = []; const reqs = ctReqs.filter(q => q.status === 'Requested');
+    const lvlOf = new Map(list.map(x => [normStore(x.r.store), x.st.level]));
+    const hasVendor = x => !!(String(effectiveVendor2627(x.r) || '').trim() || x.reqs.some(q => String(q.vendor || '').trim()));
+    const noV = list.filter(x => x.st.level === 'alert' && !hasVendor(x));
+    if (noV.length) att.push({ i: '&#9888;', t: `${drPl(noV.length, 'High-risk site')} ${noV.length === 1 ? 'has' : 'have'} no vendor assigned`, d: drList(noV.map(x => x.r.store), 8), act: 'wx-high', btn: 'Open weather list' });
+    const reqHot = reqs.filter(q => ['alert', 'watch'].includes(lvlOf.get(normStore(q.store))));
+    if (reqHot.length){
+      const starts = reqHot.map(q => (list.find(x => normStore(x.r.store) === normStore(q.store)) || { st: {} }).st.start).filter(Boolean).sort((a, b) => a - b);
+      const hrs = starts.length ? Math.round((starts[0] - now) / DR_H) : null;
+      att.push({ i: '&#128339;', t: `${drPl(reqHot.length, 'service')} still "Requested" at sites expecting snow`, d: hrs === null ? 'Not dispatched yet.' : hrs <= 0 ? 'Snow has already started at some of them.' : `Snow starts in about ${drPl(hrs, 'hour')} at the earliest.`, act: 'svc', btn: 'Review & dispatch' });
+    } else if (reqs.length) att.push({ i: '&#128339;', t: `${drPl(reqs.length, 'service')} still "Requested"`, d: 'Not dispatched yet (none at sites with snow in this window).', act: 'svc', btn: 'Open services' });
+    const quietV = ctReqs.filter(q => q.status === 'Dispatched' && !q.vendorReply);
+    if (quietV.length){ const vn = [...new Set(quietV.map(q => String(q.vendor || '').trim()).filter(Boolean))]; att.push({ i: '&#128295;', t: `${drPl(quietV.length, 'dispatched service')} with no vendor reply yet`, d: vn.length ? drList(vn, 4) : 'Vendor not recorded.', act: 'svc', btn: 'Check replies' }); }
+    if (counts.none) att.push({ i: '&#10067;', t: `${drPl(counts.none, 'site')} with no forecast`, d: 'Usually a missing ZIP in the address.', act: 'wx-none', btn: 'Open weather list' });
+    if (wxAt && now - wxAt > 3 * 3600000) att.push({ i: '&#8635;', t: 'Forecast is ' + Math.round((now - wxAt) / 3600000) + ' hours old', d: 'Refresh to pull the latest NWS and model data.', act: 'refresh', btn: 'Refresh now' });
+    if (counts.alert) att.push({ i: '&#128249;', t: 'Check road conditions', d: 'Public webcams near your sites show what the roads look like right now.', act: 'cams', btn: 'Open webcams' });
+    if (!att.length) att.push({ i: '&#10003;', t: 'Nothing flagged', d: 'No gaps found for this window.' });
+    // service board
+    const el = new Set(wxSites().map(r => normStore(r.store))), today = new Date().toDateString();
+    const board = { Requested: 0, Dispatched: 0, 'Vendor Replied': 0, 'On Site': 0, 'Completed today': 0, Issue: 0 };
+    ctReqs.forEach(q => { if (!el.has(normStore(q.store))) return; if (board[q.status] !== undefined) board[q.status]++; else if (q.status === 'Completed'){ const t = Date.parse(q.completedAt || ''); if (!isNaN(t) && new Date(t).toDateString() === today) board['Completed today']++; } });
+    const snowSites = list.filter(x => x.st.has && x.st.level !== 'clear' && x.st.level !== 'low');
+    const tile = { snow: drMed(snowSites.map(x => x.st.snow)), lowest: (() => { const v = (snowSites.length ? snowSites : list.filter(x => x.st.has)).map(x => x.st.low).filter(x => x !== null); return v.length ? Math.round(Math.min(...v)) : null; })() };
+    return { top, badge, head, paras, bullets, att, board, tile, evs, last24 };
+  }
+  function drNarrate0(D){
+    const hit = D.list.filter(x => x.st.has && (x.st.level === 'alert' || x.st.level === 'watch'));
+    const regs = [...new Set(D.regions.filter(g => g.c.alert || g.c.watch).map(g => g.name))];
+    return { snow: hit.length ? drMed(hit.map(x => x.st.snow)) : null, regs };
+  }
+  function drText(D, N){
+    const hr0 = new Date().getHours();
+    const lines = [(hr0 < 12 ? 'Good morning' : hr0 < 17 ? 'Good afternoon' : 'Good evening') + ', Mr. President. Your snow brief:', '', 'Daily Snow Brief - ' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + ' (' + D.w.label + ')', '', N.head, ''];
+    N.paras.forEach(p => lines.push(p, '')); lines.push('What to expect:'); N.bullets.forEach(b => lines.push('- ' + b.t + ': ' + b.d));
+    lines.push('', 'Needs attention:'); N.att.forEach(b => lines.push('- ' + b.t + (b.d ? ': ' + b.d : '')));
+    lines.push('', `Sites: ${D.counts.alert} High, ${D.counts.watch} Watch, ${D.counts.low} Low, ${D.counts.clear} Clear` + (D.counts.none ? `, ${D.counts.none} no forecast` : ''));
+    return lines.join('\n');
+  }
+  // links out to howmuchwillitsnow.com city pages for the hardest-hit sites (link only: the site has no API and its terms don't allow copying its numbers)
+  function drCross(D){
+    const seen = new Set(), out = [];
+    D.list.filter(x => x.st.has && (x.st.level === 'alert' || x.st.level === 'watch')).sort((a, b) => b.st.snow - a.st.snow).forEach(x => {
+      const m = String(x.r.address || '').match(/,\s*([^,]+),\s*([A-Z]{2})\s+\d{5}/); if (!m) return;
+      const city = m[1].trim(), st = m[2], key = (city + '|' + st).toLowerCase(); if (seen.has(key) || out.length >= 6) return; seen.add(key);
+      out.push(`<a href="https://howmuchwillitsnow.com/in/${encodeURIComponent(city.toLowerCase().replace(/\./g, '').replace(/\s+/g, '-'))}/${st.toLowerCase()}" target="_blank" rel="noopener">${escapeHtml(city)}, ${st}</a>`);
+    });
+    return out.length ? '<br>Cross-check on HowMuchWillItSnow.com: ' + out.join(' · ') + ' <span style="opacity:.75">(opens their city page; a few cities may not have one)</span>' : '';
+  }
+  function drRender(){
+    const body = document.getElementById('dr-body'), sum = document.getElementById('dr-sum'), note = document.getElementById('dr-note'); if (!body || !sum) return;
+    const sel = document.getElementById('dr-win'); if (sel && sel.value !== drWin) sel.value = drWin;
+    window.__drText = '';
+    if (wxState === 'loading'){ sum.className = 'wx-sum'; sum.textContent = 'Checking…'; note.textContent = ''; body.innerHTML = `<div class="sh-empty">${escapeHtml(wxMsg || 'Checking the National Weather Service and Open-Meteo…')}</div>`; return; }
+    if (wxState === 'error'){ sum.className = 'wx-sum'; sum.textContent = 'Couldn’t reach weather services'; note.textContent = ''; body.innerHTML = `<div class="sh-empty">Couldn’t reach the weather services (${escapeHtml(wxMsg)}). Click <b>Refresh</b> to try again.</div>`; return; }
+    if (wxState === 'idle'){ sum.className = 'wx-sum'; sum.textContent = 'Not built yet'; note.textContent = ''; body.innerHTML = '<div class="sh-empty">Building today’s report… (or click <b>Refresh</b>).</div>'; return; }
+    const D = drCompute(), N = drNarrate(D), c = D.counts;
+    sum.className = 'wx-sum on'; sum.innerHTML = `<span class="wx-pill wx-alert">${c.alert} High</span> <span class="wx-pill wx-watch">${c.watch} Watch</span> <span class="wx-pill wx-low">${c.low} Low</span>`;
+    note.textContent = `${D.w.label} · ${D.list.length} ${(document.getElementById('wx-scope') || {}).value === 'all' ? 'active' : 'contracted'} sites · forecast checked ${new Date(wxAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} · counts are for this window, the Weather panel below covers 48 hours`;
+    const kpi = (cls, n, l) => `<div class="dr-kpi ${cls}"><b>${n}</b><span>${l}</span></div>`;
+    const kp = kpi('r', c.alert, 'High risk') + kpi('o', c.watch, 'Watch') + kpi('y', c.low, 'Low') + kpi('g', c.clear, 'Clear')
+      + kpi('a', N.tile.snow === null ? '—' : drIn(N.tile.snow).replace('a trace', 'trace'), 'Incoming at hit sites') + kpi('a', N.last24 ? drIn(N.last24.typ).replace('a trace', 'trace') : '—', 'Fell last 24 h (typical)') + kpi('', N.tile.lowest === null ? '—' : N.tile.lowest + '°F', 'Coldest low');
+    // hour-by-hour strip
+    const regs = D.regions.filter(g => g.mean.length); const cols = regs.length ? regs[0].mean.length : 0;
+    const hrLbl = i => { const h = new Date(D.w.H0 + (D.w.a + i) * DR_H).getHours(); return (h % 12 || 12) + (h < 12 ? 'a' : 'p'); };
+    let tl = '';
+    if (cols){
+      tl = `<div class="dr-tl" style="grid-template-columns:minmax(110px,150px) repeat(${cols},minmax(0,1fr))"><div></div>` + Array.from({ length: cols }, (_, i) => `<div class="h">${i % (cols > 14 ? 2 : 1) === 0 ? hrLbl(i) : ''}</div>`).join('')
+        + regs.map(g => `<div class="n" title="${escapeHtml(g.name)}">${escapeHtml(g.name)}<small>${g.start ? 'starts ' + drT(g.start) : g.snow > 0.05 ? 'light' : 'dry'}</small></div>` + g.mean.map(v => { if (v < 0.02) return '<div class="c"></div>'; const bg = v >= 0.5 ? '#e0a23a' : v >= 0.2 ? '#4aa3c7' : '#8fc6dd'; return `<div class="c" style="background:${bg}" title="${v.toFixed(2)}&quot; per hour">${v >= 0.1 ? v.toFixed(1) : ''}</div>`; }).join('')).join('')
+        + '</div><div class="dr-leg"><span><i style="background:#8fc6dd"></i>Light</span><span><i style="background:#4aa3c7"></i>Moderate (0.2"/hr+)</span><span><i style="background:#e0a23a"></i>Heavy (0.5"/hr+)</span><span><i style="background:var(--border-soft);border:1px solid var(--border)"></i>Dry</span><span>Average inches per hour across each region’s sites</span></div>';
+    } else tl = '<div class="sh-empty">No hourly data in this window.</div>';
+    const mixBar = g => '<div class="dr-mix">' + ['alert', 'watch', 'low', 'clear', 'none'].filter(k => g.c[k]).map(k => `<i style="width:${(g.c[k] / g.n * 100).toFixed(1)}%;background:${DR_COL[k]}"></i>`).join('') + '</div><div class="wx-sub">' + ['alert', 'watch', 'low', 'clear'].filter(k => g.c[k]).map(k => g.c[k] + ' ' + WX_LABEL[k]).join(' · ') + (g.c.none ? ' · ' + g.c.none + ' no data' : '') + '</div>';
+    const tbl = '<table class="sh-table wx-table dr-table"><thead><tr><th>Region</th><th>Sites</th><th>Risk mix</th><th>Last 24 h</th><th>Incoming</th><th>Starts → ends</th><th>Low</th><th>NWS alert</th><th>Open services</th></tr></thead><tbody>'
+      + D.regions.map(g => `<tr><td><b>${escapeHtml(g.name)}</b></td><td>${g.n}</td><td>${mixBar(g)}</td><td>${g.past === null ? '—' : `<b>${g.past >= 0.05 ? wxIn(g.past) : '—'}</b>${g.pastMax >= 0.05 ? `<div class="wx-sub">up to ${wxIn(g.pastMax)}</div>` : ''}`}</td><td><b>${g.snow === null ? '—' : wxIn(g.snow)}</b>${g.nws !== null && g.om !== null ? `<div class="wx-sub">NWS ${wxIn(g.nws)} · model ${wxIn(g.om)}</div>` : ''}</td><td>${g.start ? escapeHtml(drSpan(g.start, g.end, D.w)) : '—'}</td><td>${g.low === null ? '—' : Math.round(g.low) + '°F'}</td><td>${[...g.alerts].map(([e, s]) => `<div class="wx-al ${wxAlertLevel(e)}">${escapeHtml(e)}${s.size < g.n ? ' (' + s.size + ')' : ''}</div>`).join('') || '—'}</td><td>${g.open || '—'}${g.open ? `<div class="wx-sub">${g.disp} dispatched</div>` : ''}</td></tr>`).join('') + '</tbody></table>';
+    const li = (b, withBtn) => `<li><div class="dr-ic">${b.i}</div><div class="dr-tx"><b>${escapeHtml(b.t)}</b>${b.d ? `<span>${escapeHtml(b.d)}</span>` : ''}</div>${withBtn && b.act ? `<button type="button" class="ct-btn dr-go" data-act="${b.act}">${escapeHtml(b.btn)}</button>` : ''}</li>`;
+    const brd = '<table class="dr-board"><tbody>' + Object.keys(N.board).map(k => `<tr><td>${k}</td><td><b>${N.board[k]}</b></td></tr>`).join('') + '</tbody></table>';
+    const hr = new Date().getHours(), greet = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+    const outlook = ['today', 'tomorrow'].map(m => { const X = m === D.w.mode ? D : drCompute(m), Y = drNarrate0(X); return `<div class="dr-ol"><h5>${m === 'today' ? 'Today' : 'Tomorrow'}</h5><div class="dr-ol-n"><span class="wx-pill wx-alert">${X.counts.alert} High</span> <span class="wx-pill wx-watch">${X.counts.watch} Watch</span></div><div class="wx-sub">${Y.snow === null ? 'No snow expected' : 'Typical ' + escapeHtml(drIn(Y.snow)) + ' at hit sites'}${Y.regs.length ? ' · ' + escapeHtml(drList(Y.regs, 3)) : ''}</div></div>`; }).join('');
+    body.innerHTML = `<div class="dr-sal">${greet}, Mr. President. Your snow brief for ${escapeHtml(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }))}.</div><div class="dr-syn"><div class="dr-badge wx-${N.top}"><small>Threat level</small><b>${N.badge[0]}</b><span>${N.badge[1]}</span></div><div><h3 class="dr-head">${escapeHtml(N.head)}</h3>${N.paras.map(p => `<p>${escapeHtml(p)}</p>`).join('')}</div></div>`
+      + `<div class="dr-kpis">${kp}</div>`
+      + `<div class="dr-two"><div class="dr-card"><h4>Incoming: when it hits</h4><div class="dr-pad">${tl}</div></div><div class="dr-card"><h4>What to expect</h4><div class="dr-pad"><ul class="dr-ul">${N.bullets.map(b => li(b)).join('')}</ul></div></div></div>`
+      + `<div class="dr-card" style="margin-top:12px"><h4>Situation by region</h4><div style="overflow-x:auto">${tbl}</div></div>`
+      + `<div class="dr-two dr-two-b"><div class="dr-card"><h4>Decisions &amp; actions for you</h4><div class="dr-pad"><ul class="dr-ul">${N.att.map(b => li(b, true)).join('')}</ul></div></div><div class="dr-card"><h4>Readiness (service board)</h4><div class="dr-pad">${brd}</div></div></div><div class="dr-card" style="margin-top:12px"><h4>Outlook</h4><div class="dr-pad dr-ols">${outlook}</div></div>`
+      + '<div class="dr-foot">Sources: National Weather Service forecast grids and alerts, Open-Meteo model. Where the two disagree, the higher snow total is used.' + drCross(D) + '</div>';
+    window.__drText = drText(D, N);
+  }
+  (function drInit(){
+    const panel = document.getElementById('dr-panel'); if (!panel) return;
+    const sel = document.getElementById('dr-win'); sel.value = drWin;
+    sel.addEventListener('change', () => { drWin = sel.value; wxLsSet(DR_KEY, drWin); try { drRender(); } catch(e){} });
+    document.getElementById('dr-refresh').addEventListener('click', () => { wxRefresh(); });
+    const noteMsg = t => { const n = document.getElementById('dr-note'); if (n){ const old = n.textContent; n.textContent = t; setTimeout(() => { if (n.textContent === t) n.textContent = old; }, 3500); } };
+    document.getElementById('dr-copy').addEventListener('click', async () => {
+      const t = window.__drText || ''; if (!t){ noteMsg('Nothing to copy yet.'); return; }
+      try { await navigator.clipboard.writeText(t); noteMsg('Summary copied.'); }
+      catch(e){ try { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); noteMsg('Summary copied.'); } catch(e2){ noteMsg('Couldn’t copy. Select the text and copy it by hand.'); } }
+    });
+    document.getElementById('dr-print').addEventListener('click', () => {
+      const html = document.getElementById('dr-body').innerHTML; if (!html || !window.__drText){ noteMsg('Nothing to print yet.'); return; }
+      const w = window.open('', '_blank'); if (!w){ noteMsg('Pop-up blocked. Allow pop-ups to print.'); return; }
+      const css = [...document.querySelectorAll('style')].map(s => s.textContent).join('\n');
+      w.document.open(); w.document.write('<!doctype html><html data-theme="light"><head><meta charset="utf-8"><title>Daily Snow Report</title><style>' + css + '\nbody{padding:18px;background:#fff}</style></head><body><h2 style="margin:0 0 4px">Daily Snow Report &mdash; ' + escapeHtml(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })) + '</h2><div style="color:#5b6663;font-size:12px;margin-bottom:10px">' + escapeHtml((document.getElementById('dr-note') || {}).textContent || '') + '</div>' + html.replace(/<button[^>]*dr-go[\s\S]*?<\/button>/g, '') + '</body></html>');
+      w.document.close(); setTimeout(() => { try { w.focus(); w.print(); } catch(e){} }, 400);
+    });
+    document.getElementById('dr-body').addEventListener('click', e => {
+      const b = e.target.closest('.dr-go'); if (!b) return; const act = b.dataset.act;
+      const go = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+      if (act === 'wx-high' || act === 'wx-none'){ const p = document.getElementById('wx-panel'); if (p) p.open = true; wxRiskFilter = act === 'wx-high' ? 'alert' : ''; wxRender(); go('wx-panel'); }
+      else if (act === 'cams'){ const p = document.getElementById('wc-panel'); if (p) p.open = true; go('wc-panel'); }
+      else if (act === 'svc') go('ct-kpis');
+      else if (act === 'refresh') wxRefresh();
+    });
+    // build it automatically when the Service tab is opened (and again if the forecast is getting old)
+    const auto = () => { if (wxBusy) return; const v = document.getElementById('view-contracted'); if (v && v.hidden) return; if (!rows.length) return; if (wxState === 'idle' || Date.now() - wxAt > 45 * 60000) wxRefresh(); };
+    const tab = document.getElementById('tab-contracted'); if (tab) tab.addEventListener('click', () => setTimeout(auto, 500));
+    setInterval(auto, 10 * 60000);
+    window.__drAuto = auto; window.__drRender = drRender;
+  })();
+  // ---- which sites have a public webcam within 25 miles (decides who gets a "Check webcam" button) ----
+  const WX_CAM_KEY = 'fdiWxCamAvailV1';
+  const wxCamAvail = (() => { const o = wxLs(WX_CAM_KEY, {}), now = Date.now(), out = {}; Object.keys(o).forEach(z => { if (o[z] && typeof o[z].n === 'number' && now - o[z].at < 24 * 3600000) out[z] = o[z]; }); return out; })();   // zip -> { n, at }; { err:true } = couldn't check (not saved)
+  const wxCamSave = () => { const o = {}; Object.keys(wxCamAvail).forEach(z => { if (!wxCamAvail[z].err) o[z] = wxCamAvail[z]; }); wxLsSet(WX_CAM_KEY, o); };
+  const WX_CAM_BTN = '<button type="button" class="ct-btn wx-cam" style="white-space:nowrap;padding:5px 10px" title="See the closest public webcam to this site">&#128249; Check webcam</button>';
+  function wxCamInner(zip){
+    if (!zip) return '<span class="wx-sub">—</span>';
+    if (!SMARTSHEET_WORKER_URL) return WX_CAM_BTN;
+    const a = wxCamAvail[zip];
+    if (!a) return '<span class="wx-sub">checking…</span>';
+    if (a.err) return WX_CAM_BTN;
+    return a.n > 0 ? WX_CAM_BTN : '<span class="wx-sub" title="No public webcam within 25 miles">—</span>';
+  }
+  function wxCamPaint(zip){
+    const body = document.getElementById('wx-body'); if (!body) return;
+    body.querySelectorAll('td.wx-cam-td' + (zip ? '[data-zip="' + zip + '"]' : '')).forEach(td => { td.innerHTML = wxCamInner(td.dataset.zip); });
+  }
+  function wxCamMark(zip, n){ if (!zip) return; wxCamAvail[zip] = { n, at: Date.now() }; wxCamSave(); wxCamPaint(zip); }
+  let wxCamBusy = false, wxCamAgain = false;
+  async function wxCamCheck(){
+    if (!SMARTSHEET_WORKER_URL) return;
+    if (wxCamBusy){ wxCamAgain = true; return; }
+    wxCamBusy = true;
+    try {
+      do {
+        wxCamAgain = false;
+        const body = document.getElementById('wx-body'); if (!body) break;
+        const todo = new Map();
+        body.querySelectorAll('tr[data-store]').forEach(tr => {
+          const site = rows.find(r => normStore(r.store) === tr.dataset.store); if (!site) return;
+          const z = wxZipOf(site.address); if (!z || wxCamAvail[z] || todo.has(z)) return;
+          const res = wxResults.get(normStore(site.store)); const extra = wxLs(WX_ZIPX_KEY, {});
+          todo.set(z, (res && res.coords) || WX_ZIPS[z] || extra[z] || null);
+        });
+        await wxPool([...todo.keys()], 3, async z => {
+          const c = todo.get(z);
+          if (!c){ wxCamAvail[z] = { err: true, at: Date.now() }; wxCamPaint(z); return; }
+          try {
+            const resp = await fetch(ctBase() + '/webcams?lat=' + c[0] + '&lon=' + c[1] + '&miles=25', { headers: ctHdr() });
+            const j = await resp.json().catch(() => ({}));
+            if (!resp.ok || !j.ok) wxCamAvail[z] = { err: true, at: Date.now() };
+            else wxCamAvail[z] = { n: (j.cams || []).length, at: Date.now() };
+          } catch(e){ wxCamAvail[z] = { err: true, at: Date.now() }; }
+          wxCamPaint(z);
+        });
+        wxCamSave();
+      } while (wxCamAgain);
+    } finally { wxCamBusy = false; }
   }
   function wxRender0(){
     const body = document.getElementById('wx-body'); if (!body) return;
@@ -7623,8 +7961,9 @@ td.map-cell{ width:60px; text-align:center; }
         const snowTxt = has ? `<b>${wxIn(k.snow)}</b>${res.nws && res.om ? `<div class="wx-sub">NWS ${wxIn(res.nws.snowIn)} · model ${wxIn(res.om.snowIn)}</div>` : `<div class="wx-sub">${res.nws ? 'NWS' : 'model'} only</div>`}` : '—';
         const iceTxt = has ? `<b>${wxIce(k.ice)}</b>${res.nws && res.om ? `<div class="wx-sub">NWS ${wxIce(res.nws.iceIn)} · model ${wxIce(res.om.iceIn)}</div>` : ''}` : '—';
         const al = (res.alerts || []).map(a => `<div class="wx-al ${wxAlertLevel(a.event)}" title="${escapeHtml(a.headline || '')}">${escapeHtml(a.event)}</div>`).join('') || '—';
-        return `<tr data-store="${escapeHtml(normStore(r.store))}"><td><span class="wx-pill wx-${lv}">${lv === 'none' ? 'No data' : WX_LABEL[lv]}</span></td><td><b>${escapeHtml(r.store)}</b></td><td>${link ? `<a href="${link}" target="_blank" rel="noopener">${escapeHtml(r.address || '')}</a>` : escapeHtml(r.address || '')}</td><td>${escapeHtml(r.pm || '')}</td><td>${snowTxt}</td><td>${iceTxt}</td><td>${has ? Math.round(k.pop) + '%' : '—'}</td><td>${lo}</td><td>${has ? wxFmtT(f) : '—'}</td><td>${al}</td><td><button type="button" class="ct-btn wx-cam" style="white-space:nowrap;padding:5px 10px" title="See the closest public webcam to this site">&#128249; Check webcam</button></td></tr>`;
+        return `<tr data-store="${escapeHtml(normStore(r.store))}"><td><span class="wx-pill wx-${lv}">${lv === 'none' ? 'No data' : WX_LABEL[lv]}</span></td><td><b>${escapeHtml(r.store)}</b></td><td>${link ? `<a href="${link}" target="_blank" rel="noopener">${escapeHtml(r.address || '')}</a>` : escapeHtml(r.address || '')}</td><td>${escapeHtml(r.pm || '')}</td><td>${snowTxt}</td><td>${iceTxt}</td><td>${has ? Math.round(k.pop) + '%' : '—'}</td><td>${lo}</td><td>${has ? wxFmtT(f) : '—'}</td><td>${al}</td><td class="wx-cam-td" data-zip="${escapeHtml(wxZipOf(r.address))}">${wxCamInner(wxZipOf(r.address))}</td></tr>`;
       }).join('') + '</tbody></table>';
+    wxCamCheck();
   }
   // "Check webcam" button on each weather row: the closest public webcam(s) to that site, in a pop-up (Worker /webcams -> Windy)
   (function wxCamInit(){
@@ -7662,6 +8001,7 @@ td.map-cell{ width:60px; text-align:center; }
           cams = j.cams || []; if (cams.length) break;
         }
         state.cams = cams; state.searched = searched; if (state.i >= cams.length) state.i = 0;
+        if (state.zip) wxCamMark(state.zip, cams.length);
       } catch(e){ if (my !== seq) return; state.error = (e && e.message === 'Failed to fetch') ? 'Could not reach the Worker URL.' : String((e && e.message) || e); }
       state.loading = false; paint();
     }
@@ -7677,7 +8017,7 @@ td.map-cell{ width:60px; text-align:center; }
       });
       back.addEventListener('error', e => { const im = e.target; if (im && im.tagName === 'IMG'){ const d = document.createElement('div'); d.className = 'wxc-msg'; d.textContent = 'Picture expired — click Refresh picture'; im.replaceWith(d); } }, true);
       onKey = e => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', onKey);
-      state = { lat: coords[0], lon: coords[1], cams: [], i: 0, loading: true, error: '', searched: 10 };
+      state = { lat: coords[0], lon: coords[1], cams: [], i: 0, loading: true, error: '', searched: 10, zip: wxZipOf(site.address) };
       load();
     }
     body.addEventListener('click', async e => {
