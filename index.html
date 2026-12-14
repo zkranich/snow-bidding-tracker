@@ -733,6 +733,11 @@ table.sc-table{ min-width:760px; } .sh-wrap{ min-width:0; max-width:100%; } .sh-
   .sh-pushbar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px 12px; margin-top:8px; } .sh-bl-info{ font-size:12px; color:var(--ink-muted); } .sh-bl-msg{ font-size:12px; font-weight:600; color:#1e6b46; margin-right:auto; } .sh-pushbar .ct-btn.primary{ background:#1f8a4c; border-color:#1f8a4c; color:#fff; font-weight:600; } .sh-pushbar .ct-btn.primary:hover{ background:#187540; } .sh-push-done{ display:inline-block; padding:7px 14px; border-radius:7px; background:#1f8a4c; color:#fff; font-size:12.5px; font-weight:600; } .sh-pushbar .ct-btn:disabled{ opacity:.5; cursor:not-allowed; }
   .bl-table{ width:100%; border-collapse:separate; border-spacing:0; background:var(--surface); } .bl-amt{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .bl-table tfoot td{ padding:8px 9px; border-top:2px solid #1e3a5f; }
   input.sh-in.sh-date{ width:132px; } input.sh-in.sh-vi{ width:130px; } .wx-kpis{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px; } .wx-kpi{ border:2px solid transparent; border-radius:10px; padding:8px 18px; min-width:96px; text-align:left; cursor:pointer; font-family:inherit; color:#fff; display:flex; flex-direction:column; } .wx-kpi .n{ font-size:24px; font-weight:700; line-height:1.1; } .wx-kpi .t{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; opacity:.95; } .wx-kpi.on{ border-color:#14202e; box-shadow:0 0 0 2px #fff inset; } .wx-none{ font-size:12px; color:var(--ink-muted); }
+.wxc-back{ position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:9999; display:flex; align-items:center; justify-content:center; padding:16px; }
+.wxc-box{ background:var(--surface,#fff); color:var(--ink,#111); border:1px solid var(--border,#d8dee6); border-radius:10px; width:min(760px,100%); max-height:92vh; overflow:auto; padding:14px 16px 12px; }
+.wxc-h{ display:flex; align-items:flex-start; gap:10px; margin-bottom:8px; } .wxc-h b{ font-size:15px; } .wxc-sub{ font-size:12px; color:var(--ink-muted); } .wxc-x{ margin-left:auto; }
+.wxc-img{ background:#10151b; border-radius:8px; display:flex; justify-content:center; min-height:120px; align-items:center; } .wxc-img img{ display:block; max-width:100%; height:auto; border-radius:8px; }
+.wxc-msg{ color:#9aa5b1; font-size:13px; padding:34px 14px; text-align:center; } .wxc-nav{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0 4px; font-size:12.5px; } .wxc-nav a{ color:var(--accent,#1c6e8c); font-weight:600; text-decoration:none; }
 .wc-bar-note{ font-size:12px; color:var(--ink-muted); margin:8px 2px; } .wc-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
 .wc-card{ border:1px solid var(--border,#d8dee6); border-radius:8px; background:var(--surface,#fff); overflow:hidden; display:flex; flex-direction:column; }
 .wc-card .wc-img{ background:#10151b; display:flex; justify-content:center; min-height:60px; } .wc-card img{ display:block; max-width:100%; height:auto; } .wc-x{ color:#9aa5b1; font-size:12px; padding:22px 10px; text-align:center; }
@@ -7541,7 +7546,7 @@ td.map-cell{ width:60px; text-align:center; }
     const shown = list.filter(x => (!rg || x.r.region === rg) && (!pm || x.r.pm === pm) && (!wxRiskFilter || ((x.res.nws || x.res.om) && x.k.level === wxRiskFilter)))
       .sort((a, b) => WX_RANK[b.k.level] - WX_RANK[a.k.level] || b.k.snow - a.k.snow || b.k.ice - a.k.ice || String(a.r.store).localeCompare(String(b.r.store), undefined, { numeric: true }));
     if (!shown.length){ body.innerHTML = '<div class="sh-empty">No sites match these filters.</div>'; return; }
-    body.innerHTML = '<table class="sh-table wx-table"><thead><tr><th>Risk</th><th>Store</th><th>Address</th><th>PM</th><th>Snow</th><th>Ice</th><th>Chance</th><th>Low</th><th>Starts</th><th>NWS alert</th></tr></thead><tbody>'
+    body.innerHTML = '<table class="sh-table wx-table"><thead><tr><th>Risk</th><th>Store</th><th>Address</th><th>PM</th><th>Snow</th><th>Ice</th><th>Chance</th><th>Low</th><th>Starts</th><th>NWS alert</th><th>Webcam</th></tr></thead><tbody>'
       + shown.map(({ r, res, k }) => {
         const has = res.nws || res.om; const lv = has ? k.level : 'none';
         const first = [res.nws && res.nws.first, res.om && res.om.first].filter(Boolean); const f = first.length ? Math.min(...first) : null;
@@ -7550,9 +7555,73 @@ td.map-cell{ width:60px; text-align:center; }
         const snowTxt = has ? `<b>${wxIn(k.snow)}</b>${res.nws && res.om ? `<div class="wx-sub">NWS ${wxIn(res.nws.snowIn)} · model ${wxIn(res.om.snowIn)}</div>` : `<div class="wx-sub">${res.nws ? 'NWS' : 'model'} only</div>`}` : '—';
         const iceTxt = has ? `<b>${wxIce(k.ice)}</b>${res.nws && res.om ? `<div class="wx-sub">NWS ${wxIce(res.nws.iceIn)} · model ${wxIce(res.om.iceIn)}</div>` : ''}` : '—';
         const al = (res.alerts || []).map(a => `<div class="wx-al ${wxAlertLevel(a.event)}" title="${escapeHtml(a.headline || '')}">${escapeHtml(a.event)}</div>`).join('') || '—';
-        return `<tr data-store="${escapeHtml(normStore(r.store))}"><td><span class="wx-pill wx-${lv}">${lv === 'none' ? 'No data' : WX_LABEL[lv]}</span></td><td><b>${escapeHtml(r.store)}</b></td><td>${link ? `<a href="${link}" target="_blank" rel="noopener">${escapeHtml(r.address || '')}</a>` : escapeHtml(r.address || '')}</td><td>${escapeHtml(r.pm || '')}</td><td>${snowTxt}</td><td>${iceTxt}</td><td>${has ? Math.round(k.pop) + '%' : '—'}</td><td>${lo}</td><td>${has ? wxFmtT(f) : '—'}</td><td>${al}</td></tr>`;
+        return `<tr data-store="${escapeHtml(normStore(r.store))}"><td><span class="wx-pill wx-${lv}">${lv === 'none' ? 'No data' : WX_LABEL[lv]}</span></td><td><b>${escapeHtml(r.store)}</b></td><td>${link ? `<a href="${link}" target="_blank" rel="noopener">${escapeHtml(r.address || '')}</a>` : escapeHtml(r.address || '')}</td><td>${escapeHtml(r.pm || '')}</td><td>${snowTxt}</td><td>${iceTxt}</td><td>${has ? Math.round(k.pop) + '%' : '—'}</td><td>${lo}</td><td>${has ? wxFmtT(f) : '—'}</td><td>${al}</td><td><button type="button" class="ct-btn wx-cam" style="white-space:nowrap;padding:5px 10px" title="See the closest public webcam to this site">&#128249; Check webcam</button></td></tr>`;
       }).join('') + '</tbody></table>';
   }
+  // "Check webcam" button on each weather row: the closest public webcam(s) to that site, in a pop-up (Worker /webcams -> Windy)
+  (function wxCamInit(){
+    const body = document.getElementById('wx-body'); if (!body) return;
+    let back = null, state = null, seq = 0, onKey = null;
+    function close(){ if (back){ back.remove(); back = null; } if (onKey){ document.removeEventListener('keydown', onKey); onKey = null; } seq++; }
+    function paint(){
+      if (!back || !state) return;
+      const s = state, box = back.querySelector('.wxc-box');
+      let main = '', nav = '';
+      if (s.loading) main = '<div class="wxc-msg">Finding the closest webcam…</div>';
+      else if (s.error === 'no-key') main = '<div class="wxc-msg" style="text-align:left;color:inherit">One-time setup: get a free key at <a href="https://api.windy.com/keys" target="_blank" rel="noopener">api.windy.com/keys</a> (Webcams API), then in Cloudflare open your Worker &rarr; Settings &rarr; Variables and Secrets &rarr; add a <b>Secret</b> named <code>WINDY_API_KEY</code> &rarr; Deploy (and paste the latest Worker code).</div>';
+      else if (s.error) main = '<div class="wxc-msg">' + escapeHtml(s.error) + '</div>';
+      else if (!s.cams.length) main = '<div class="wxc-msg">No public webcams found within ' + s.searched + ' miles of this site.</div>';
+      else {
+        const c = s.cams[s.i]; const link = c.detail || c.day || c.live || c.thumb;
+        main = `<div class="wxc-img"><a href="${escapeHtml(link)}" target="_blank" rel="noopener" title="Open"><img src="${escapeHtml(c.thumb)}" alt="${escapeHtml(c.title)}" referrerpolicy="no-referrer"></a></div>`;
+        nav = `<div class="wxc-nav"><b>${escapeHtml(c.title)}</b><span class="wxc-sub">${escapeHtml([c.city, c.region].filter(Boolean).join(', '))}${c.city || c.region ? ' · ' : ''}${c.miles} mi away</span></div>`
+          + `<div class="wxc-nav"><button type="button" class="ct-btn" data-w="prev"${s.i === 0 ? ' disabled' : ''}>&larr; Closer</button><span class="wxc-sub">Camera ${s.i + 1} of ${s.cams.length}</span><button type="button" class="ct-btn" data-w="next"${s.i >= s.cams.length - 1 ? ' disabled' : ''}>Farther &rarr;</button><button type="button" class="ct-btn" data-w="refresh">Refresh picture</button>`
+          + `${c.live ? `<a href="${escapeHtml(c.live)}" target="_blank" rel="noopener">Live</a>` : ''}${c.day ? `<a href="${escapeHtml(c.day)}" target="_blank" rel="noopener">Timelapse</a>` : ''}${c.detail ? `<a href="${escapeHtml(c.detail)}" target="_blank" rel="noopener">Windy page</a>` : ''}</div>`;
+      }
+      box.querySelector('.wxc-body').innerHTML = main + nav;
+    }
+    async function load(){
+      const my = ++seq; state.loading = true; state.error = ''; paint();
+      try {
+        if (!SMARTSHEET_WORKER_URL) throw new Error('Connect the Worker first (config.js).');
+        let cams = [], searched = 10;
+        for (const mi of [10, 25]){
+          searched = mi;
+          const resp = await fetch(ctBase() + '/webcams?lat=' + state.lat + '&lon=' + state.lon + '&miles=' + mi, { headers: ctHdr() });
+          const j = await resp.json().catch(() => ({}));
+          if (my !== seq) return;
+          if (!resp.ok || !j.ok){ state.loading = false; state.error = (j && j.error) || ('HTTP ' + resp.status); paint(); return; }
+          cams = j.cams || []; if (cams.length) break;
+        }
+        state.cams = cams; state.searched = searched; if (state.i >= cams.length) state.i = 0;
+      } catch(e){ if (my !== seq) return; state.error = (e && e.message === 'Failed to fetch') ? 'Could not reach the Worker URL.' : String((e && e.message) || e); }
+      state.loading = false; paint();
+    }
+    function open(site, coords){
+      close();
+      back = document.createElement('div'); back.className = 'wxc-back';
+      back.innerHTML = `<div class="wxc-box" role="dialog" aria-label="Closest webcam"><div class="wxc-h"><div><b>Closest webcam &mdash; ${escapeHtml(site.store)}</b><div class="wxc-sub">${escapeHtml(site.address || '')}</div></div><button type="button" class="ct-btn wxc-x" data-w="close">Close</button></div><div class="wxc-body"></div><div class="wc-credit">Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> &mdash; <a href="https://www.windy.com/webcams/add" target="_blank" rel="noopener">add a webcam</a>. Distance is from the site&rsquo;s ZIP code.</div></div>`;
+      document.body.appendChild(back);
+      back.addEventListener('click', e => {
+        if (e.target === back){ close(); return; }
+        const b = e.target.closest('button[data-w]'); if (!b) return; const w = b.dataset.w;
+        if (w === 'close') close(); else if (w === 'prev' && state.i > 0){ state.i--; paint(); } else if (w === 'next' && state.i < state.cams.length - 1){ state.i++; paint(); } else if (w === 'refresh') load();
+      });
+      back.addEventListener('error', e => { const im = e.target; if (im && im.tagName === 'IMG'){ const d = document.createElement('div'); d.className = 'wxc-msg'; d.textContent = 'Picture expired — click Refresh picture'; im.replaceWith(d); } }, true);
+      onKey = e => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', onKey);
+      state = { lat: coords[0], lon: coords[1], cams: [], i: 0, loading: true, error: '', searched: 10 };
+      load();
+    }
+    body.addEventListener('click', async e => {
+      const b = e.target.closest('button.wx-cam'); if (!b) return;
+      const tr = b.closest('tr'); const site = rows.find(r => normStore(r.store) === tr.dataset.store); if (!site) return;
+      let c = (wxResults.get(normStore(site.store)) || {}).coords;
+      if (!c){ const z = wxZipOf(site.address); c = z && (WX_ZIPS[z] || wxLs(WX_ZIPX_KEY, {})[z]); }
+      if (!c){ try { const z = wxZipOf(site.address); const j = await wxJson('https://api.zippopotam.us/us/' + z); const p = j.places && j.places[0]; if (p) c = [parseFloat(p.latitude), parseFloat(p.longitude)]; } catch(err){} }
+      if (!c){ alert('No ZIP code on this site’s address, so I can’t find nearby webcams.'); return; }
+      open(site, c);
+    });
+  })();
   // Windy map (loads only when you open it). Edit WX_MAP_* to change where it opens.
   (function wxMapInit(){
     const WX_MAP_LAT = 40.5, WX_MAP_LON = -86, WX_MAP_ZOOM = 5;
@@ -7607,7 +7676,7 @@ td.map-cell{ width:60px; text-align:center; }
       if (state === 'loading'){ body.innerHTML = '<div class="sh-empty">Looking for cameras near your sites…</div>'; return; }
       if (state === 'idle'){ note.textContent = ''; body.innerHTML = '<div class="sh-empty">Click <b>Load webcams</b> to find public cameras near your sites.</div>'; return; }
       if (state === 'error'){ note.textContent = ''; body.innerHTML = failMsg === 'no-key'
-        ? '<div class="sh-empty"><b>One-time setup:</b> get a free API key at <a href="https://api.windy.com/keys" target="_blank" rel="noopener">api.windy.com/keys</a> (Webcams API), then in Cloudflare open your Worker &rarr; Settings &rarr; Variables and Secrets &rarr; add a <b>Secret</b> named <code>WINDY_API_KEY</code> &rarr; Deploy. Also paste the latest Worker code. Then click <b>Load webcams</b>.</div>'
+        ? '<div class="sh-empty"><b>One-time setup:</b> get a free key at <a href="https://api.windy.com/keys" target="_blank" rel="noopener">api.windy.com/keys</a> (Webcams API), then in Cloudflare open your Worker &rarr; Settings &rarr; Variables and Secrets &rarr; add a <b>Secret</b> named <code>WINDY_API_KEY</code> &rarr; Deploy. Also paste the latest Worker code. Then click <b>Load webcams</b>.</div>'
         : `<div class="sh-empty">${escapeHtml(failMsg)}</div>`; return; }
       const sel = $('wc-store'); const cur = sel.value;
       sel.innerHTML = '<option value="">All sites</option>' + stores.filter(s => s.n).map(s => `<option value="${escapeHtml(s.store)}">${escapeHtml(s.store)} (${s.n})</option>`).join('');
@@ -7619,9 +7688,10 @@ td.map-cell{ width:60px; text-align:center; }
       body.innerHTML = '<div class="wc-grid">' + list.map(c => {
         const near = f ? c.near.filter(n => n.store === f) : c.near; const first = near[0];
         const more = near.length > 1 ? ` +${near.length - 1} more site${near.length - 1 === 1 ? '' : 's'}` : '';
-        const link = c.detail || c.day || c.live || '';
+        const link = c.detail || c.day || c.live || c.thumb;
         const img = `<img src="${escapeHtml(c.thumb)}" alt="${escapeHtml(c.title)}" loading="lazy" referrerpolicy="no-referrer">`;
-        return `<div class="wc-card"><div class="wc-img">${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener">${img}</a>` : img}</div><div class="wc-b"><div class="wc-t">${escapeHtml(c.title)}</div><div class="wc-m">${escapeHtml([c.city, c.region].filter(Boolean).join(', '))}${c.city || c.region ? ' · ' : ''}${first.mi} mi from <b>${escapeHtml(first.store)}</b>${more}</div><div class="wc-l">${c.live ? `<a href="${escapeHtml(c.live)}" target="_blank" rel="noopener">Live</a>` : ''}${c.day ? `<a href="${escapeHtml(c.day)}" target="_blank" rel="noopener">Timelapse</a>` : ''}${c.detail ? `<a href="${escapeHtml(c.detail)}" target="_blank" rel="noopener">Windy page</a>` : ''}</div></div></div>`;
+        const where = c.source === 'Windy' ? [c.city, c.region].filter(Boolean).join(', ') : [c.road, c.dir].filter(Boolean).join(' ');
+        return `<div class="wc-card"><div class="wc-img"><a href="${escapeHtml(link)}" target="_blank" rel="noopener" title="Open">${img}</a></div><div class="wc-b"><div class="wc-t">${escapeHtml(c.title)}</div><div class="wc-m">${escapeHtml(where)}${where ? ' \u00b7 ' : ''}${first.mi} mi from <b>${escapeHtml(first.store)}</b>${more}</div><div class="wc-l">${c.live ? `<a href="${escapeHtml(c.live)}" target="_blank" rel="noopener">Live</a>` : ''}${c.day ? `<a href="${escapeHtml(c.day)}" target="_blank" rel="noopener">Timelapse</a>` : ''}${c.detail ? `<a href="${escapeHtml(c.detail)}" target="_blank" rel="noopener">Windy page</a>` : ''}${c.source && c.source !== 'Windy' ? `<span>${escapeHtml(c.source)}${c.views > 1 ? ' \u00b7 ' + c.views + ' views' : ''}</span>` : ''}</div></div></div>`;
       }).join('') + '</div>';
     }
     async function load(){
@@ -7635,13 +7705,14 @@ td.map-cell{ width:60px; text-align:center; }
         let zips = [...byZip.keys()]; let capped = false; if (zips.length > 25){ zips = zips.slice(0, 25); capped = true; }
         if (!zips.length){ cams = []; stores = []; state = 'ok'; loadedAt = Date.now(); failMsg = sl.length ? 'None of those sites has a ZIP code in its address.' : ({ open: 'No sites have open service requests right now. Pick another scope.', checked: 'Check some sites in the table below first.', all: 'No contracted sites found.' })[$('wc-scope').value]; render(); return; }
         const coords = await coordsFor(zips);
-        const map = new Map(); let errors = 0, lastErr = '', noKey = false;
+        const map = new Map(); let errors = 0, lastErr = '', noKey = false; const warns = new Set();
         const storeStat = new Map();
         await wxPool(zips, 3, async z => {
           const c = coords[z]; if (!c){ errors++; lastErr = 'Could not locate ZIP ' + z; return; }
           const resp = await fetch(ctBase() + '/webcams?lat=' + c[0] + '&lon=' + c[1] + '&miles=' + miles, { headers: ctHdr() });
           const j = await resp.json().catch(() => ({}));
           if (!resp.ok || !j.ok){ if (j && j.error === 'no-key') noKey = true; errors++; lastErr = (j && j.error) || ('HTTP ' + resp.status); return; }
+          (j.warnings || []).forEach(x => warns.add(x));
           byZip.get(z).forEach(st => { if (!storeStat.has(st)) storeStat.set(st, 0); });
           j.cams.forEach(cm => {
             let e = map.get(cm.id); if (!e){ e = Object.assign({}, cm, { near: [] }); map.set(cm.id, e); }
@@ -7653,7 +7724,7 @@ td.map-cell{ width:60px; text-align:center; }
         cams = [...map.values()].map(c => { c.near.sort((a, b) => a.mi - b.mi); return c; });
         stores = [...storeStat.entries()].map(([store, n]) => ({ store, n })).sort((a, b) => String(a.store).localeCompare(String(b.store), undefined, { numeric: true }));
         state = 'ok'; loadedAt = Date.now();
-        failMsg = [capped ? 'Only the first 25 areas were searched — narrow the scope' : '', errors ? errors + ' area' + (errors === 1 ? '' : 's') + ' failed (' + lastErr + ')' : ''].filter(Boolean).join(' · ');
+                failMsg = [capped ? 'Only the first 25 areas were searched — narrow the scope' : '', errors ? errors + ' area' + (errors === 1 ? '' : 's') + ' failed (' + lastErr + ')' : ''].concat([...warns]).filter(Boolean).join(' · ');
       } catch(e){ state = 'error'; failMsg = (e && e.message === 'Failed to fetch') ? 'Could not reach the Worker URL.' : String((e && e.message) || e); }
       busy = false; render();
     }
