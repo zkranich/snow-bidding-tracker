@@ -733,6 +733,11 @@ table.sc-table{ min-width:760px; } .sh-wrap{ min-width:0; max-width:100%; } .sh-
   .sh-pushbar{ display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:8px 12px; margin-top:8px; } .sh-bl-info{ font-size:12px; color:var(--ink-muted); } .sh-bl-msg{ font-size:12px; font-weight:600; color:#1e6b46; margin-right:auto; } .sh-pushbar .ct-btn.primary{ background:#1f8a4c; border-color:#1f8a4c; color:#fff; font-weight:600; } .sh-pushbar .ct-btn.primary:hover{ background:#187540; } .sh-push-done{ display:inline-block; padding:7px 14px; border-radius:7px; background:#1f8a4c; color:#fff; font-size:12.5px; font-weight:600; } .sh-pushbar .ct-btn:disabled{ opacity:.5; cursor:not-allowed; }
   .bl-table{ width:100%; border-collapse:separate; border-spacing:0; background:var(--surface); } .bl-amt{ text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .bl-table tfoot td{ padding:8px 9px; border-top:2px solid #1e3a5f; }
   input.sh-in.sh-date{ width:132px; } input.sh-in.sh-vi{ width:130px; } .wx-kpis{ display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:10px; } .wx-kpi{ border:2px solid transparent; border-radius:10px; padding:8px 18px; min-width:96px; text-align:left; cursor:pointer; font-family:inherit; color:#fff; display:flex; flex-direction:column; } .wx-kpi .n{ font-size:24px; font-weight:700; line-height:1.1; } .wx-kpi .t{ font-size:11px; text-transform:uppercase; letter-spacing:.05em; opacity:.95; } .wx-kpi.on{ border-color:#14202e; box-shadow:0 0 0 2px #fff inset; } .wx-none{ font-size:12px; color:var(--ink-muted); }
+.wc-bar-note{ font-size:12px; color:var(--ink-muted); margin:8px 2px; } .wc-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+.wc-card{ border:1px solid var(--border,#d8dee6); border-radius:8px; background:var(--surface,#fff); overflow:hidden; display:flex; flex-direction:column; }
+.wc-card .wc-img{ background:#10151b; display:flex; justify-content:center; min-height:60px; } .wc-card img{ display:block; max-width:100%; height:auto; } .wc-x{ color:#9aa5b1; font-size:12px; padding:22px 10px; text-align:center; }
+.wc-b{ padding:8px 10px 10px; font-size:12.5px; } .wc-t{ font-weight:700; margin-bottom:2px; } .wc-m{ color:var(--ink-muted); margin-bottom:4px; } .wc-m b{ color:inherit; }
+.wc-l a{ color:var(--accent,#1c6e8c); font-weight:600; text-decoration:none; margin-right:10px; } .wc-credit{ font-size:11px; color:var(--ink-muted); margin:10px 2px 2px; } .wc-credit a{ color:inherit; }
 .wx-map{ border:1px solid var(--border,#d8dee6); border-radius:8px; margin-bottom:12px; background:var(--surface,#fff); }
 .wx-map>summary{ cursor:pointer; padding:8px 12px; font-weight:700; font-size:13px; }
 .wx-map-bar{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; padding:0 12px 8px; font-size:12px; color:var(--ink-muted); }
@@ -1230,6 +1235,22 @@ td.map-cell{ width:60px; text-align:center; }
     </div>
     <div id="wx-note" style="font-size:12px;color:var(--ink-muted);margin:8px 2px"></div>
     <div id="wx-body"></div>
+      </div>
+    </details>
+    <details class="wx-panel" id="wc-panel">
+      <summary><span class="wx-ttl">&#128249; Webcams &mdash; cameras near your sites</span><span class="wx-sum" id="wc-sum">Not loaded yet</span></summary>
+      <div class="wx-panel-in">
+        <div class="vc-bar">
+          <label style="font-size:11px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.04em;">Sites
+            <select id="wc-scope"><option value="open">Sites with open service requests</option><option value="checked">Sites I checked below</option><option value="all">All contracted sites (first 25 areas)</option></select></label>
+          <label style="font-size:11px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.04em;">Within
+            <select id="wc-miles"><option value="5">5 mi</option><option value="10" selected>10 mi</option><option value="15">15 mi</option><option value="25">25 mi</option></select></label>
+          <select id="wc-store" title="Show cameras near one site"><option value="">All sites</option></select>
+          <button type="button" class="ct-btn" id="wc-refresh" style="margin-left:auto">Load webcams</button>
+        </div>
+        <div class="wc-bar-note" id="wc-note"></div>
+        <div id="wc-body"></div>
+        <div class="wc-credit">Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> &mdash; <a href="https://www.windy.com/webcams/add" target="_blank" rel="noopener">add a webcam</a>. Distances are from the site&rsquo;s ZIP code.</div>
       </div>
     </details>
     <div class="vc-bar">
@@ -7553,6 +7574,97 @@ td.map-cell{ width:60px; text-align:center; }
     ['wx-region', 'wx-pm', 'wx-trigger'].forEach(id => document.getElementById(id).addEventListener('change', wxRender));
     document.getElementById('wx-kpis').addEventListener('click', e => { const b = e.target.closest('.wx-kpi'); if (!b) return; wxRiskFilter = wxRiskFilter === b.dataset.l ? '' : b.dataset.l; wxRender(); });
     window.__wxRefresh = wxRefresh;
+  })();
+
+  // ---------- Webcams panel (Service tab): public cameras within N miles of your sites, via the Worker -> Windy ----------
+  (function wcInit(){
+    const panel = document.getElementById('wc-panel'); if (!panel) return;
+    const $ = id => document.getElementById(id);
+    const OPEN = ['Requested', 'Dispatched', 'Vendor Replied', 'On Site', 'Issue'];
+    let busy = false, loadedAt = 0, cams = [], stores = [], failMsg = '', state = 'idle', timer = null;
+    const sumEl = $('wc-sum'), note = $('wc-note'), body = $('wc-body');
+    function sites(){
+      const scope = $('wc-scope').value;
+      if (scope === 'checked') return rows.filter(r => ctSel.has(normStore(r.store)));
+      if (scope === 'open'){ const s = new Set(ctReqs.filter(q => OPEN.includes(q.status)).map(q => normStore(q.store))); return rows.filter(r => s.has(normStore(r.store))); }
+      return rows.filter(r => !effectiveLost(r) && ctEligible(r));
+    }
+    async function coordsFor(zips){
+      const extra = wxLs(WX_ZIPX_KEY, {}); const out = {}; const unknown = [];
+      zips.forEach(z => { out[z] = WX_ZIPS[z] || extra[z] || null; if (!out[z]) unknown.push(z); });
+      await wxPool(unknown, 4, async z => { const j = await wxJson('https://api.zippopotam.us/us/' + z); const p = j.places && j.places[0]; if (p){ out[z] = [Math.round(parseFloat(p.latitude) * 1000) / 1000, Math.round(parseFloat(p.longitude) * 1000) / 1000]; extra[z] = out[z]; } });
+      wxLsSet(WX_ZIPX_KEY, extra); return out;
+    }
+    function paintSummary(){
+      if (state === 'loading') sumEl.textContent = 'Loading…';
+      else if (state === 'ok') sumEl.textContent = cams.length + ' camera' + (cams.length === 1 ? '' : 's') + ' near ' + stores.length + ' site' + (stores.length === 1 ? '' : 's');
+      else if (state === 'error') sumEl.textContent = 'Couldn’t load';
+      else sumEl.textContent = 'Not loaded yet';
+      sumEl.className = 'wx-sum' + (state === 'ok' ? ' on' : '');
+    }
+    function render(){
+      paintSummary();
+      if (state === 'loading'){ body.innerHTML = '<div class="sh-empty">Looking for cameras near your sites…</div>'; return; }
+      if (state === 'idle'){ note.textContent = ''; body.innerHTML = '<div class="sh-empty">Click <b>Load webcams</b> to find public cameras near your sites.</div>'; return; }
+      if (state === 'error'){ note.textContent = ''; body.innerHTML = failMsg === 'no-key'
+        ? '<div class="sh-empty"><b>One-time setup:</b> get a free API key at <a href="https://api.windy.com/keys" target="_blank" rel="noopener">api.windy.com/keys</a> (Webcams API), then in Cloudflare open your Worker &rarr; Settings &rarr; Variables and Secrets &rarr; add a <b>Secret</b> named <code>WINDY_API_KEY</code> &rarr; Deploy. Also paste the latest Worker code. Then click <b>Load webcams</b>.</div>'
+        : `<div class="sh-empty">${escapeHtml(failMsg)}</div>`; return; }
+      const sel = $('wc-store'); const cur = sel.value;
+      sel.innerHTML = '<option value="">All sites</option>' + stores.filter(s => s.n).map(s => `<option value="${escapeHtml(s.store)}">${escapeHtml(s.store)} (${s.n})</option>`).join('');
+      sel.value = stores.some(s => s.store === cur) ? cur : '';
+      const f = sel.value;
+      const list = cams.filter(c => !f || c.near.some(n => n.store === f)).sort((a, b) => (f ? (a.near.find(n => n.store === f).mi - b.near.find(n => n.store === f).mi) : a.near[0].mi - b.near[0].mi));
+      note.textContent = (list.length ? list.length + ' camera' + (list.length === 1 ? '' : 's') : 'No cameras') + (f ? ' within ' + $('wc-miles').value + ' mi of ' + f : ' within ' + $('wc-miles').value + ' mi of ' + stores.length + ' site' + (stores.length === 1 ? '' : 's')) + ' · updated ' + new Date(loadedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) + (failMsg ? ' · ' + failMsg : '');
+      if (!list.length){ body.innerHTML = '<div class="sh-empty">' + (!stores.length && failMsg ? escapeHtml(failMsg) : 'No public cameras found in that radius. Try a larger radius.') + '</div>'; if (!stores.length && failMsg) note.textContent = ''; return; }
+      body.innerHTML = '<div class="wc-grid">' + list.map(c => {
+        const near = f ? c.near.filter(n => n.store === f) : c.near; const first = near[0];
+        const more = near.length > 1 ? ` +${near.length - 1} more site${near.length - 1 === 1 ? '' : 's'}` : '';
+        const link = c.detail || c.day || c.live || '';
+        const img = `<img src="${escapeHtml(c.thumb)}" alt="${escapeHtml(c.title)}" loading="lazy" referrerpolicy="no-referrer">`;
+        return `<div class="wc-card"><div class="wc-img">${link ? `<a href="${escapeHtml(link)}" target="_blank" rel="noopener">${img}</a>` : img}</div><div class="wc-b"><div class="wc-t">${escapeHtml(c.title)}</div><div class="wc-m">${escapeHtml([c.city, c.region].filter(Boolean).join(', '))}${c.city || c.region ? ' · ' : ''}${first.mi} mi from <b>${escapeHtml(first.store)}</b>${more}</div><div class="wc-l">${c.live ? `<a href="${escapeHtml(c.live)}" target="_blank" rel="noopener">Live</a>` : ''}${c.day ? `<a href="${escapeHtml(c.day)}" target="_blank" rel="noopener">Timelapse</a>` : ''}${c.detail ? `<a href="${escapeHtml(c.detail)}" target="_blank" rel="noopener">Windy page</a>` : ''}</div></div></div>`;
+      }).join('') + '</div>';
+    }
+    async function load(){
+      if (busy) return;
+      if (!SMARTSHEET_WORKER_URL){ state = 'error'; failMsg = 'Connect the Worker first (config.js).'; render(); return; }
+      busy = true; state = 'loading'; failMsg = ''; render();
+      try {
+        const miles = Number($('wc-miles').value) || 10;
+        const sl = sites();
+        const byZip = new Map(); sl.forEach(r => { const z = wxZipOf(r.address); if (z){ if (!byZip.has(z)) byZip.set(z, []); byZip.get(z).push(r.store); } });
+        let zips = [...byZip.keys()]; let capped = false; if (zips.length > 25){ zips = zips.slice(0, 25); capped = true; }
+        if (!zips.length){ cams = []; stores = []; state = 'ok'; loadedAt = Date.now(); failMsg = sl.length ? 'None of those sites has a ZIP code in its address.' : ({ open: 'No sites have open service requests right now. Pick another scope.', checked: 'Check some sites in the table below first.', all: 'No contracted sites found.' })[$('wc-scope').value]; render(); return; }
+        const coords = await coordsFor(zips);
+        const map = new Map(); let errors = 0, lastErr = '', noKey = false;
+        const storeStat = new Map();
+        await wxPool(zips, 3, async z => {
+          const c = coords[z]; if (!c){ errors++; lastErr = 'Could not locate ZIP ' + z; return; }
+          const resp = await fetch(ctBase() + '/webcams?lat=' + c[0] + '&lon=' + c[1] + '&miles=' + miles, { headers: ctHdr() });
+          const j = await resp.json().catch(() => ({}));
+          if (!resp.ok || !j.ok){ if (j && j.error === 'no-key') noKey = true; errors++; lastErr = (j && j.error) || ('HTTP ' + resp.status); return; }
+          byZip.get(z).forEach(st => { if (!storeStat.has(st)) storeStat.set(st, 0); });
+          j.cams.forEach(cm => {
+            let e = map.get(cm.id); if (!e){ e = Object.assign({}, cm, { near: [] }); map.set(cm.id, e); }
+            byZip.get(z).forEach(st => { const ex = e.near.find(n => n.store === st); if (!ex) e.near.push({ store: st, mi: cm.miles }); else if (cm.miles < ex.mi) ex.mi = cm.miles; storeStat.set(st, (storeStat.get(st) || 0) + 1); });
+          });
+        });
+        if (noKey){ state = 'error'; failMsg = 'no-key'; busy = false; render(); return; }
+        if (errors && !map.size && errors >= zips.length){ state = 'error'; failMsg = lastErr || 'Could not load webcams.'; busy = false; render(); return; }
+        cams = [...map.values()].map(c => { c.near.sort((a, b) => a.mi - b.mi); return c; });
+        stores = [...storeStat.entries()].map(([store, n]) => ({ store, n })).sort((a, b) => String(a.store).localeCompare(String(b.store), undefined, { numeric: true }));
+        state = 'ok'; loadedAt = Date.now();
+        failMsg = [capped ? 'Only the first 25 areas were searched — narrow the scope' : '', errors ? errors + ' area' + (errors === 1 ? '' : 's') + ' failed (' + lastErr + ')' : ''].filter(Boolean).join(' · ');
+      } catch(e){ state = 'error'; failMsg = (e && e.message === 'Failed to fetch') ? 'Could not reach the Worker URL.' : String((e && e.message) || e); }
+      busy = false; render();
+    }
+    // Windy's free image links expire after about 10 minutes: re-ask every 8 while the panel is open
+    function tick(){ clearTimeout(timer); timer = setTimeout(() => { if (panel.open && state === 'ok' && !document.hidden) load().then(tick); else tick(); }, 8 * 60000); }
+    panel.addEventListener('toggle', () => { if (panel.open && state === 'idle') load(); });
+    $('wc-refresh').addEventListener('click', load);
+    ['wc-scope', 'wc-miles'].forEach(id => $(id).addEventListener('change', () => { state = 'idle'; $('wc-store').value = ''; load(); }));
+    $('wc-store').addEventListener('change', render);
+    body.addEventListener('error', e => { const im = e.target; if (im && im.tagName === 'IMG'){ const d = document.createElement('div'); d.className = 'wc-x'; d.textContent = 'Image expired — click Load webcams'; im.replaceWith(d); } }, true);
+    tick(); render();
   })();
 
   // ---------- Customer request links (public page: request.html) ----------
