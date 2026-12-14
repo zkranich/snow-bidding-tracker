@@ -772,6 +772,7 @@ table.sc-table{ min-width:760px; } .sh-wrap{ min-width:0; max-width:100%; } .sh-
   .dr-mix{ display:flex; height:8px; min-width:110px; border-radius:4px; overflow:hidden; background:var(--border-soft); margin-bottom:3px; } .dr-mix i{ display:block; height:100%; }
   .dr-board{ width:100% !important; min-width:0 !important; table-layout:fixed; border-collapse:collapse; font-size:13px; } .dr-board td:last-child{ width:3.2em; } .dr-board td{ padding:6px 2px; border-bottom:1px solid var(--border); } .dr-board tr:last-child td{ border-bottom:0; } .dr-board td:last-child{ text-align:right; }
   .dr-ols{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; } .dr-ol h5{ margin:0 0 6px; font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-muted); } .dr-ol-n{ margin-bottom:4px; }
+ .bl-table td.bl-addr{ min-width:170px; max-width:260px; } .dr-mail .dr-snip{ font-size:12px; color:var(--ink-faint,#8b948f); } .dr-cat{ flex:none; font-size:10.5px; font-weight:700; padding:2px 8px; border-radius:999px; color:#fff; white-space:nowrap; align-self:center; } .dr-cat.c-push{ background:#1f6f6b; } .dr-cat.c-billing{ background:#6b4fa0; } .dr-cat.c-other{ background:#7a8696; } .dr-cat.c-urgent{ background:#b4322a; } .dr-chip{ display:inline-block; font-size:11px; padding:0 7px; border-radius:6px; background:var(--accent-soft,#e1f0ee); color:var(--accent-ink,#0f4d4a); margin-left:4px; }
   .dr-foot{ font-size:11.5px; color:var(--ink-muted); margin:10px 2px 0; }
   @media (max-width:900px){ .dr-kpis{ grid-template-columns:repeat(3,1fr); } .dr-two,.dr-two-b,.dr-syn{ grid-template-columns:1fr; } }
   .wx-pill{ display:inline-block; padding:3px 11px; border-radius:999px; font-size:11.5px; font-weight:700; color:#fff; white-space:nowrap; } .wx-pill.wx-none{ background:#7a8696; } .wx-pill.wx-low{ color:#2a2200; }
@@ -6696,9 +6697,9 @@ td.map-cell{ width:60px; text-align:center; }
     const site = q => rows.find(x => normStore(x.store) === normStore(q.store));
     const open = list.filter(q => !q.ownerInvoice);
     const allOn = owner && open.length && open.every(q => blSel.has(blKey(q)));
-    host.innerHTML = `<table class="sh-table bl-table"><thead><tr>${owner ? `<th style="width:28px"><input type="checkbox" class="bl-chk-all" title="Tick every service that has no invoice yet"${allOn ? ' checked' : ''}></th>` : ''}<th>Project #</th><th>Store</th><th>${owner ? 'Customer' : 'Vendor'}</th><th>Service date</th><th>Service</th><th>${owner ? 'FDI Amount' : 'Vendor Cost'}</th><th>Work Order #</th>${owner ? '<th>Invoice #</th>' : '<th>Vendor Invoice #</th>'}<th>Pushed</th><th></th></tr></thead><tbody>`
-      + list.map(q => `<tr data-rid="${q.rowId == null ? '' : escapeHtml(String(q.rowId))}" data-key="${escapeHtml(q.key || '')}">${owner ? `<td><input type="checkbox" class="bl-chk"${q.ownerInvoice ? ' disabled' : (blSel.has(blKey(q)) ? ' checked' : '')}></td>` : ''}<td class="sh-pn">${escapeHtml(q.projectNo || '')}</td><td>${escapeHtml(q.store)}</td><td>${escapeHtml(owner ? ((site(q) || {}).customer || '') : (q.vendor || ''))}</td><td>${escapeHtml(shMdy(q.stormDate))}</td><td>${escapeHtml(q.serviceItems || q.service || '')}</td><td class="bl-amt">${shMoney(blAmt(q, f))}</td><td>${escapeHtml(q.workOrder || '')}</td>${owner ? `<td>${q.ownerInvoice ? `<button type="button" class="ct-btn bl-inv-print" data-no="${escapeHtml(q.ownerInvoice)}" title="Open / print this invoice">#${escapeHtml(q.ownerInvoice)}</button><div class="sh-items">${escapeHtml(shMdy(q.ownerInvoiceDate))}</div>` : '<span style="color:var(--ink-muted)">—</span>'}</td>` : `<td><input class="sh-in sh-vi" data-f="vendorInvoice" value="${escapeHtml(q.vendorInvoice || '')}" placeholder="Invoice #"></td>`}<td>${escapeHtml(shMdy(q.pushedAt))}</td><td><button type="button" class="ct-btn bl-undo" title="Remove from billing so it can be edited and pushed again">Undo</button></td></tr>`).join('')
-      + `</tbody><tfoot><tr><td colspan="${owner ? 6 : 5}" style="text-align:right;font-weight:700">Total</td><td class="bl-amt" style="font-weight:700">${shMoney(total)}</td><td colspan="4"></td></tr></tfoot></table>`;
+    host.innerHTML = `<table class="sh-table bl-table"><thead><tr>${owner ? `<th style="width:28px"><input type="checkbox" class="bl-chk-all" title="Tick every service that has no invoice yet"${allOn ? ' checked' : ''}></th>` : ''}<th>Project #</th><th>Store</th><th>Address</th><th>${owner ? 'Customer' : 'Vendor'}</th><th>Service date</th><th>Service</th><th>${owner ? 'FDI Amount' : 'Vendor Cost'}</th><th>Work Order #</th>${owner ? '<th>Invoice #</th>' : '<th>Vendor Invoice #</th>'}<th>Pushed</th><th></th></tr></thead><tbody>`
+      + list.map(q => `<tr data-rid="${q.rowId == null ? '' : escapeHtml(String(q.rowId))}" data-key="${escapeHtml(q.key || '')}">${owner ? `<td><input type="checkbox" class="bl-chk"${q.ownerInvoice ? ' disabled' : (blSel.has(blKey(q)) ? ' checked' : '')}></td>` : ''}<td class="sh-pn">${escapeHtml(q.projectNo || '')}</td><td>${escapeHtml(q.store)}</td><td class="bl-addr">${escapeHtml(q.address || (site(q) || {}).address || '')}</td><td>${escapeHtml(owner ? ((site(q) || {}).customer || '') : (q.vendor || ''))}</td><td>${escapeHtml(shMdy(q.stormDate))}</td><td>${escapeHtml(q.serviceItems || q.service || '')}</td><td class="bl-amt">${shMoney(blAmt(q, f))}</td><td>${escapeHtml(q.workOrder || '')}</td>${owner ? `<td>${q.ownerInvoice ? `<button type="button" class="ct-btn bl-inv-print" data-no="${escapeHtml(q.ownerInvoice)}" title="Open / print this invoice">#${escapeHtml(q.ownerInvoice)}</button><div class="sh-items">${escapeHtml(shMdy(q.ownerInvoiceDate))}</div>` : '<span style="color:var(--ink-muted)">—</span>'}</td>` : `<td><input class="sh-in sh-vi" data-f="vendorInvoice" value="${escapeHtml(q.vendorInvoice || '')}" placeholder="Invoice #"></td>`}<td>${escapeHtml(shMdy(q.pushedAt))}</td><td><button type="button" class="ct-btn bl-undo" title="Remove from billing so it can be edited and pushed again">Undo</button></td></tr>`).join('')
+      + `</tbody><tfoot><tr><td colspan="${owner ? 7 : 6}" style="text-align:right;font-weight:700">Total</td><td class="bl-amt" style="font-weight:700">${shMoney(total)}</td><td colspan="4"></td></tr></tfoot></table>`;
     invUpdateBtn();
   }
   // ----- Owner invoices: tick services on the Owner billing list, then Create invoice (one invoice per store)
@@ -6793,7 +6794,7 @@ td.map-cell{ width:60px; text-align:center; }
     const site = q => rows.find(x => normStore(x.store) === normStore(q.store));
     const esc = v => { v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
     const head = ['Project Number', 'Store', owner ? 'Customer' : 'Vendor', 'Address', 'Service Date', 'Service', owner ? 'FDI Amount' : 'Vendor Cost', 'Work Order Number'].concat(owner ? ['Invoice Number', 'Invoice Date'] : ['Vendor Invoice Number'], ['Pushed']);
-    const lines = [head.join(',')].concat(list.map(q => [q.projectNo, q.store, owner ? ((site(q) || {}).customer || '') : q.vendor, q.address, shMdy(q.stormDate), q.serviceItems || q.service, blAmt(q, f).toFixed(2), q.workOrder].concat(owner ? [q.ownerInvoice, shMdy(q.ownerInvoiceDate)] : [q.vendorInvoice], [shMdy(q.pushedAt)]).map(esc).join(',')));
+    const lines = [head.join(',')].concat(list.map(q => [q.projectNo, q.store, owner ? ((site(q) || {}).customer || '') : q.vendor, q.address || (site(q) || {}).address || '', shMdy(q.stormDate), q.serviceItems || q.service, blAmt(q, f).toFixed(2), q.workOrder].concat(owner ? [q.ownerInvoice, shMdy(q.ownerInvoiceDate)] : [q.vendorInvoice], [shMdy(q.pushedAt)]).map(esc).join(',')));
     const blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = (owner ? 'Owner Billing' : 'Sub Billing') + ' ' + ctToday() + '.csv';
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
@@ -7634,6 +7635,7 @@ td.map-cell{ width:60px; text-align:center; }
       window.__wxErrors = errors;
     } catch(e){ wxState = 'error'; wxMsg = (e && e.message) || String(e); }
     wxBusy = false; wxRender(); try { if (window.__wxCamRedraw) window.__wxCamRedraw(); } catch(e){}
+    try { drInboxLoad(true); } catch(e){}
   }
   const wxFmtT = t => { if (!t) return '—'; const d = new Date(t); return d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric' }); };
   const wxIn = v => v >= 0.05 ? v.toFixed(1) + '"' : v > 0 ? 'trace' : '—';
@@ -7800,6 +7802,7 @@ td.map-cell{ width:60px; text-align:center; }
     const lines = [(hr0 < 12 ? 'Good morning' : hr0 < 17 ? 'Good afternoon' : 'Good evening') + ', Mr. President. Your snow brief:', '', 'Daily Snow Brief - ' + new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }) + ' (' + D.w.label + ')', '', N.head, ''];
     N.paras.forEach(p => lines.push(p, '')); lines.push('What to expect:'); N.bullets.forEach(b => lines.push('- ' + b.t + ': ' + b.d));
     lines.push('', 'Needs attention:'); N.att.forEach(b => lines.push('- ' + b.t + (b.d ? ': ' + b.d : '')));
+    if (N.mail && N.mail.length){ lines.push('', 'Inbox waiting on you:'); N.mail.slice(0, 10).forEach(x => lines.push('- [' + (DR_MAILCAT[x.cat] || 'Other') + (x.urgent ? ', urgent' : '') + '] ' + x.subject + ' (' + x.from + ')')); }
     lines.push('', `Sites: ${D.counts.alert} High, ${D.counts.watch} Watch, ${D.counts.low} Low, ${D.counts.clear} Clear` + (D.counts.none ? `, ${D.counts.none} no forecast` : ''));
     return lines.join('\n');
   }
@@ -7813,6 +7816,46 @@ td.map-cell{ width:60px; text-align:center; }
     });
     return out.length ? '<br>Cross-check on HowMuchWillItSnow.com: ' + out.join(' · ') + ' <span style="opacity:.75">(opens their city page; a few cities may not have one)</span>' : '';
   }
+  // ---- inbox scan: unanswered recent email about pushes / invoices (Worker /inbox-scan, read-only Gmail) ----
+  let drInbox = { state: 'idle', items: [], at: 0, err: '', answered: 0 };
+  const drAgo = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 60 ? Math.max(1, m) + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' d ago'; };
+  const DR_MAILCAT = { push: 'Push / service request', billing: 'Invoice / billing', other: 'Other' };
+  function drStoreIn(text){
+    const idx = new Map(); rows.forEach(r => { const m = String(r.store || '').match(/^([A-Za-z]{2,3})\s*-?\s*0*(\d+)$/); if (m) idx.set(m[1].toLowerCase() + m[2], r); });
+    const re = /\b([A-Za-z]{2,3})\s*-?\s*#?\s*0*(\d{3,6})\b/g; let m;
+    while ((m = re.exec(String(text || '')))){ const r = idx.get(m[1].toLowerCase() + m[2]); if (r) return r; }
+    return null;
+  }
+  async function drInboxLoad(force){
+    if (!SMARTSHEET_WORKER_URL){ drInbox = { state: 'off', items: [], at: 0, err: 'Connect the Worker first (config.js).', answered: 0 }; return; }
+    if (drInbox.state === 'loading') return;
+    if (!force && drInbox.at && Date.now() - drInbox.at < 10 * 60000) return;
+    drInbox.state = 'loading'; try { drRender(); } catch(e){}
+    try {
+      const resp = await fetch(ctBase() + '/inbox-scan?days=3', { headers: ctHdr() });
+      const d = await resp.json().catch(() => ({}));
+      if (resp.ok && d.ok) drInbox = { state: 'ok', items: d.items || [], at: Date.now(), err: '', answered: d.answered || 0 };
+      else drInbox = { state: 'error', items: [], at: 0, answered: 0, err:
+        d && d.error === 'gmail-not-configured' ? 'Gmail isn’t connected to the Worker yet (see GMAIL_SETUP.md).'
+        : d && d.error === 'gmail-read-scope' ? 'Inbox scan needs the one-time Gmail read permission (GMAIL_SETUP.md, step 7).'
+        : resp.status === 404 ? 'Inbox scan needs the latest worker.js pasted into Cloudflare.'
+        : 'Couldn’t scan the inbox (' + ((d && (d.detail || d.error)) || ('HTTP ' + resp.status)) + ').' };
+    } catch(e){ drInbox = { state: 'error', items: [], at: 0, answered: 0, err: (e && e.message === 'Failed to fetch') ? 'Couldn’t reach the Worker to scan the inbox.' : 'Couldn’t scan the inbox.' }; }
+    try { drRender(); } catch(e){}
+  }
+  function drInboxCard(){
+    const I = drInbox; let inner;
+    if (I.state === 'loading' || I.state === 'idle') inner = '<div class="sh-empty">Scanning your inbox…</div>';
+    else if (I.state !== 'ok') inner = `<div class="sh-empty">${escapeHtml(I.err)}</div>`;
+    else if (!I.items.length) inner = `<div class="sh-empty">Nothing waiting on you in the last 3 days. No unanswered push requests or invoice questions${I.answered ? ' (' + I.answered + ' already answered)' : ''}.</div>`;
+    else {
+      const c = k => I.items.filter(x => x.cat === k).length, u = I.items.filter(x => x.urgent).length;
+      const li = x => { const st = drStoreIn(x.subject + ' ' + x.snippet);
+        return `<li class="dr-mail"><div class="dr-ic">&#9993;</div><div class="dr-tx"><b>${escapeHtml(x.subject)}</b><span>${escapeHtml(x.from)} · ${escapeHtml(drAgo(x.date))}${st ? `<span class="dr-chip">${escapeHtml(st.store)}${st.region ? ' · ' + escapeHtml(st.region) : ''}</span>` : ''}</span>${x.snippet ? `<span class="dr-snip">${escapeHtml(x.snippet)}</span>` : ''}</div>${x.urgent ? '<span class="dr-cat c-urgent">Urgent</span>' : ''}<span class="dr-cat c-${x.cat}">${DR_MAILCAT[x.cat] || 'Other'}</span><a class="ct-btn dr-go" href="https://mail.google.com/mail/u/0/#inbox/${encodeURIComponent(x.id)}" target="_blank" rel="noopener">Open in Gmail</a></li>`; };
+      inner = `<div class="wx-sub" style="margin-bottom:6px">${drPl(I.items.length, 'email')} waiting on a reply${u ? ' · ' + u + ' urgent' : ''} · ${c('push')} push/service · ${c('billing')} invoice/billing${c('other') ? ' · ' + c('other') + ' other' : ''} · last 3 days${I.answered ? ', ' + I.answered + ' already answered hidden' : ''}</div><ul class="dr-ul">${I.items.slice(0, 10).map(li).join('')}</ul>${I.items.length > 10 ? `<div class="wx-sub">+ ${I.items.length - 10} more in Gmail</div>` : ''}`;
+    }
+    return `<div class="dr-card" id="dr-inbox" style="margin-top:12px"><h4>Inbox: waiting on you</h4><div class="dr-pad">${inner}</div></div>`;
+  }
   function drRender(){
     const body = document.getElementById('dr-body'), sum = document.getElementById('dr-sum'), note = document.getElementById('dr-note'); if (!body || !sum) return;
     const sel = document.getElementById('dr-win'); if (sel && sel.value !== drWin) sel.value = drWin;
@@ -7821,6 +7864,8 @@ td.map-cell{ width:60px; text-align:center; }
     if (wxState === 'error'){ sum.className = 'wx-sum'; sum.textContent = 'Couldn’t reach weather services'; note.textContent = ''; body.innerHTML = `<div class="sh-empty">Couldn’t reach the weather services (${escapeHtml(wxMsg)}). Click <b>Refresh</b> to try again.</div>`; return; }
     if (wxState === 'idle'){ sum.className = 'wx-sum'; sum.textContent = 'Not built yet'; note.textContent = ''; body.innerHTML = '<div class="sh-empty">Building today’s report… (or click <b>Refresh</b>).</div>'; return; }
     const D = drCompute(), N = drNarrate(D), c = D.counts;
+    if (drInbox.state === 'ok' && drInbox.items.length){ const it = drInbox.items, k = x => it.filter(y => y.cat === x).length, u = it.filter(y => y.urgent).length; N.att.unshift({ i: '&#9993;', t: `${drPl(it.length, 'email')} waiting on your reply${u ? ' (' + u + ' urgent)' : ''}`, d: `${k('push')} push/service · ${k('billing')} invoice/billing${k('other') ? ' · ' + k('other') + ' other' : ''}`, act: 'inbox', btn: 'See emails' }); N.att = N.att.filter(a => a.t !== 'Nothing flagged'); }
+    N.mail = drInbox.state === 'ok' ? drInbox.items : [];
     sum.className = 'wx-sum on'; sum.innerHTML = `<span class="wx-pill wx-alert">${c.alert} High</span> <span class="wx-pill wx-watch">${c.watch} Watch</span> <span class="wx-pill wx-low">${c.low} Low</span>`;
     note.textContent = `${D.w.label} · ${D.list.length} ${(document.getElementById('wx-scope') || {}).value === 'all' ? 'active' : 'contracted'} sites · forecast checked ${new Date(wxAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} · counts are for this window, the Weather panel below covers 48 hours`;
     const kpi = (cls, n, l) => `<div class="dr-kpi ${cls}"><b>${n}</b><span>${l}</span></div>`;
@@ -7846,6 +7891,7 @@ td.map-cell{ width:60px; text-align:center; }
       + `<div class="dr-kpis">${kp}</div>`
       + `<div class="dr-two"><div class="dr-card"><h4>Incoming: when it hits</h4><div class="dr-pad">${tl}</div></div><div class="dr-card"><h4>What to expect</h4><div class="dr-pad"><ul class="dr-ul">${N.bullets.map(b => li(b)).join('')}</ul></div></div></div>`
       + `<div class="dr-card" style="margin-top:12px"><h4>Situation by region</h4><div style="overflow-x:auto">${tbl}</div></div>`
+      + drInboxCard()
       + `<div class="dr-two dr-two-b"><div class="dr-card"><h4>Decisions &amp; actions for you</h4><div class="dr-pad"><ul class="dr-ul">${N.att.map(b => li(b, true)).join('')}</ul></div></div><div class="dr-card"><h4>Readiness (service board)</h4><div class="dr-pad">${brd}</div></div></div><div class="dr-card" style="margin-top:12px"><h4>Outlook</h4><div class="dr-pad dr-ols">${outlook}</div></div>`
       + '<div class="dr-foot">Sources: National Weather Service forecast grids and alerts, Open-Meteo model. Where the two disagree, the higher snow total is used.' + drCross(D) + '</div>';
     window.__drText = drText(D, N);
@@ -7874,6 +7920,7 @@ td.map-cell{ width:60px; text-align:center; }
       if (act === 'wx-high' || act === 'wx-none'){ const p = document.getElementById('wx-panel'); if (p) p.open = true; wxRiskFilter = act === 'wx-high' ? 'alert' : ''; wxRender(); go('wx-panel'); }
       else if (act === 'cams'){ const p = document.getElementById('wc-panel'); if (p) p.open = true; go('wc-panel'); }
       else if (act === 'svc') go('ct-kpis');
+      else if (act === 'inbox') go('dr-inbox');
       else if (act === 'refresh') wxRefresh();
     });
     // build it automatically when the Service tab is opened (and again if the forecast is getting old)
