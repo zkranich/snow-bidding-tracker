@@ -243,6 +243,7 @@ button{ font-family:inherit; }
 .map-filters input.map-q{ font-family:inherit; font-size:12.5px; padding:5px 8px; border:1px solid var(--border); border-radius:6px; background:var(--surface-alt); color:var(--ink); text-transform:none; letter-spacing:0; margin-left:4px; width:230px; max-width:100%; }
 .map-vendor-sum{ padding:2px 20px 6px; font-size:12.5px; color:var(--ink); }
 .map-filters select{ font-family:inherit; font-size:12.5px; padding:5px 8px; border:1px solid var(--border); border-radius:6px; background:var(--surface-alt); color:var(--ink); text-transform:none; letter-spacing:0; margin-left:4px; }
+.wx-cam-map{ width:100%; height:480px; border-radius:0 0 8px 8px; } @media (max-width:700px){ .wx-cam-map{ height:380px; } }
 .map-camtoggle{ display:flex; align-items:center; gap:6px; cursor:pointer; color:var(--ink); } .map-camtoggle input{ width:15px; height:15px; } .map-cam-status{ font-family:"IBM Plex Mono", ui-monospace, monospace; text-transform:none; letter-spacing:0; }
 .map-filter-count{ margin-left:auto; font-family:"IBM Plex Mono", ui-monospace, monospace; text-transform:none; letter-spacing:0; }
 .gmap-shell{ display:flex; height:72vh; min-height:480px; border:1px solid var(--border-soft); border-radius:10px; overflow:hidden; background:var(--surface); }
@@ -1228,7 +1229,7 @@ td.map-cell{ width:60px; text-align:center; }
       <div class="wx-panel-in">
     <details class="wx-map" id="wx-map">
       <summary>&#10052; Snow cover map (Windy)</summary>
-      <div class="wx-map-bar"><label>Layer <select id="wx-map-layer"><option value="snowcover" selected>Snow cover</option><option value="snowAccu">New snow</option><option value="ptype">Precipitation type</option><option value="radar">Radar</option><option value="temp">Temperature</option><option value="wind">Wind</option></select></label><a id="wx-map-open" href="https://www.windy.com/-Menu/menu?snowcover,40.5,-86,5" target="_blank" rel="noopener">Open full Windy map &#8599;</a></div>
+      <div class="wx-map-bar"><label>Layer <select id="wx-map-layer"><option value="snowcover" selected>Snow cover</option><option value="snowAccu">New snow</option><option value="ptype">Precipitation type</option><option value="radar">Radar</option><option value="temp">Temperature</option><option value="wind">Wind</option><option value="webcams">&#128249; Webcams (near your sites)</option></select></label><span class="map-cam-status" id="wx-cam-status"></span><a id="wx-map-open" href="https://www.windy.com/-Menu/menu?snowcover,40.5,-86,5" target="_blank" rel="noopener">Open full Windy map &#8599;</a></div>
       <div id="wx-map-box"></div>
     </details>
     <div class="wx-kpis" id="wx-kpis"></div>
@@ -2987,9 +2988,11 @@ td.map-cell{ width:60px; text-align:center; }
   // ---- Webcam layer on the Google map: a little camera icon for public webcams (Windy, via the Worker) near the pinned sites ----
   const mapCamCache = new Map();   // grid cell -> { at, cams }  (so filter changes don't re-ask Windy)
   const MAP_CAM_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="12" fill="#1c6e8c" stroke="#fff" stroke-width="1.6"/><path d="M6.5 9.5h2.2l1-1.6h6.6l1 1.6h2.2c.6 0 1 .4 1 1v6.6c0 .6-.4 1-1 1h-13c-.6 0-1-.4-1-1v-6.6c0-.6.4-1 1-1z" fill="#fff"/><circle cx="13" cy="13.6" r="2.9" fill="#1c6e8c"/><circle cx="13" cy="13.6" r="1.4" fill="#fff"/></svg>');
-  async function mapLoadCams(maps, map, pts, token){
-    const st = document.getElementById('map-cam-status'); if (!st) return;
-    if (!mapShowCams){ st.textContent = ''; return; }
+  async function mapLoadCams(maps, map, pts, token, opts){
+    opts = opts || {};
+    const stale = () => opts.stale ? opts.stale() : token !== gmapRenderToken;
+    const st = opts.statusEl || document.getElementById('map-cam-status'); if (!st) return;
+    if (!mapShowCams && !opts.always){ st.textContent = ''; return; }
     if (!SMARTSHEET_WORKER_URL){ st.textContent = 'Connect the Worker to show webcams.'; return; }
     if (!pts.length){ st.textContent = ''; return; }
     // group pinned sites into ~7-mile cells and ask once per cell
@@ -3011,7 +3014,7 @@ td.map-cell{ width:60px; text-align:center; }
     let i = 0;
     const worker = async () => {
       while (i < list.length){
-        if (token !== gmapRenderToken) return;
+        if (stale()) return;
         const c = list[i++];
         try {
           const hit = mapCamCache.get(c.k);
@@ -3023,7 +3026,7 @@ td.map-cell{ width:60px; text-align:center; }
             if (!r.ok || !j.ok){ if (j && j.error === 'no-key') noKey = true; errors++; lastErr = (j && j.error) || ('HTTP ' + r.status); done++; continue; }
             cams = j.cams || []; mapCamCache.set(c.k, { at: Date.now(), cams });
           }
-          if (token !== gmapRenderToken) return;
+          if (stale()) return;
           addCams(cams);
         } catch(e){ errors++; lastErr = String((e && e.message) || e); }
         done++; paint();
@@ -3031,7 +3034,7 @@ td.map-cell{ width:60px; text-align:center; }
     };
     paint();
     await Promise.all([worker(), worker(), worker()]);
-    if (token !== gmapRenderToken) return;
+    if (stale()) return;
     paint();
     if (noKey) st.textContent = 'Webcams need the Windy key (see README).';
     else if (errors && !seen.size) st.textContent = 'Couldn’t load webcams: ' + lastErr;
@@ -7576,7 +7579,7 @@ td.map-cell{ width:60px; text-align:center; }
       wxAt = Date.now(); wxState = errors.length && !wxResults.size ? 'error' : 'ok'; wxMsg = errors.length ? `${errors.length} lookup${errors.length === 1 ? '' : 's'} failed (${[...new Set(errors.map(e => e.split(':')[0]))].join(', ')}) — the rest are shown.` : '';
       window.__wxErrors = errors;
     } catch(e){ wxState = 'error'; wxMsg = (e && e.message) || String(e); }
-    wxBusy = false; wxRender();
+    wxBusy = false; wxRender(); try { if (window.__wxCamRedraw) window.__wxCamRedraw(); } catch(e){}
   }
   const wxFmtT = t => { if (!t) return '—'; const d = new Date(t); return d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric' }); };
   const wxIn = v => v >= 0.05 ? v.toFixed(1) + '"' : v > 0 ? 'trace' : '—';
@@ -7694,12 +7697,43 @@ td.map-cell{ width:60px; text-align:center; }
     if (!det || !box || !sel) return;
     const url = layer => 'https://embed.windy.com/embed2.html?lat=' + WX_MAP_LAT + '&lon=' + WX_MAP_LON + '&detailLat=' + WX_MAP_LAT + '&detailLon=' + WX_MAP_LON
       + '&zoom=' + WX_MAP_ZOOM + '&level=surface&overlay=' + encodeURIComponent(layer) + '&product=ecmwf&menu=&message=true&marker=&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=mph&metricTemp=%C2%B0F&radarRange=-1';
+    let camSeq = 0;
+    // "Webcams" layer: our own Google map of the sites in the weather list, with a camera icon per nearby public webcam
+    async function drawCams(){
+      const my = ++camSeq, st = document.getElementById('wx-cam-status');
+      box.innerHTML = '<div class="wx-cam-map" id="wx-cam-map"></div>'; if (open) open.href = 'https://www.windy.com/webcams';
+      st.textContent = 'Loading map…';
+      let maps; try { maps = await loadGoogleMaps(); } catch(e){ if (my === camSeq){ box.innerHTML = '<div class="sh-empty">The Google Map isn\u2019t available (check the Google Maps key in config.js).</div>'; st.textContent = ''; } return; }
+      if (my !== camSeq) return;
+      const rg = (document.getElementById('wx-region') || {}).value || '', pm = (document.getElementById('wx-pm') || {}).value || '';
+      const trigger = Number((document.getElementById('wx-trigger') || {}).value || 2);
+      const sites = wxSites().filter(r => (!rg || r.region === rg) && (!pm || r.pm === pm));
+      const extra = wxLs(WX_ZIPX_KEY, {}); const pts = []; const colorOf = { alert: '#b4322a', watch: '#d9822b', low: '#c9a227', clear: '#4f8a63', none: '#7a8696' };
+      const map = new maps.Map(document.getElementById('wx-cam-map'), { center: { lat: 42.45, lng: -83.35 }, zoom: 8, mapTypeControl: false, streetViewControl: false, fullscreenControl: true, styles: [{ featureType: 'poi', stylers: [{ visibility: 'off' }] }, { featureType: 'transit', stylers: [{ visibility: 'off' }] }] });
+      const bounds = new maps.LatLngBounds(); const info = new maps.InfoWindow();
+      sites.forEach(r => {
+        const res = wxResults.get(normStore(r.store)); const z = wxZipOf(r.address);
+        const c = (res && res.coords) || (z && (WX_ZIPS[z] || extra[z])); if (!c) return;
+        const p = { lat: c[0], lng: c[1] }; pts.push(p); bounds.extend(p);
+        const lv = res && (res.nws || res.om) ? wxRisk(res, trigger).level : 'none';
+        const m = new maps.Marker({ position: p, map, title: r.store + (r.address ? ' \u2014 ' + r.address : ''), icon: { path: maps.SymbolPath ? maps.SymbolPath.CIRCLE : 0, scale: 6, fillColor: colorOf[lv] || colorOf.none, fillOpacity: 1, strokeColor: '#fff', strokeWeight: 1.5 }, zIndex: 2 });
+        m.addListener('click', () => { info.setContent('<div style="color:#111;font:12px/1.35 system-ui,sans-serif"><b>' + escapeHtml(r.store) + '</b><div>' + escapeHtml(r.address || '') + '</div></div>'); info.open({ map, anchor: m }); });
+      });
+      if (!pts.length){ st.textContent = 'No sites with a ZIP code to map.'; return; }
+      if (pts.length > 1) map.fitBounds(bounds, 40); else { map.setCenter(pts[0]); map.setZoom(11); }
+      mapLoadCams(maps, map, pts, 0, { always: true, statusEl: st, stale: () => my !== camSeq });
+    }
     const draw = () => {
+      const st = document.getElementById('wx-cam-status');
+      if (sel.value === 'webcams'){ drawCams(); return; }
+      camSeq++; if (st) st.textContent = '';
       box.innerHTML = '<iframe title="Windy map" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="' + url(sel.value) + '"></iframe>';
       if (open) open.href = 'https://www.windy.com/-Menu/menu?' + sel.value + ',' + WX_MAP_LAT + ',' + WX_MAP_LON + ',' + WX_MAP_ZOOM;
     };
     det.addEventListener('toggle', () => { if (det.open && !box.firstChild) draw(); });
     sel.addEventListener('change', () => { if (det.open) draw(); });
+    ['wx-scope', 'wx-region', 'wx-pm', 'wx-trigger'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener('change', () => { if (det.open && sel.value === 'webcams') draw(); }); });
+    window.__wxCamRedraw = () => { if (det.open && sel.value === 'webcams') draw(); };
   })();
   (function wxInit(){
     const run = () => wxRefresh();
