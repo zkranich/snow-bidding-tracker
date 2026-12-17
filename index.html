@@ -1289,6 +1289,8 @@ td.map-cell{ width:60px; text-align:center; }
 
 <div id="view-contracted" hidden>
   <div class="vc-wrap">
+    <div class="ct-tabs" id="ct-tabs"><button type="button" class="sub-tab active" id="ct-tab-brief" data-v="brief" title="Daily snow brief, weather and webcams">Brief</button><button type="button" class="sub-tab" id="ct-tab-active" data-t="active" title="Every service that is still being worked">Services</button><button type="button" class="sub-tab" id="ct-tab-billing" data-t="billing" title="Completed services that have been pushed to billing">In billing</button></div>
+    <div id="svc-brief" style="margin-top:12px">
     <details class="wx-panel dr-panel" id="dr-panel" open>
       <summary><span class="wx-ttl">Daily Snow Brief</span><span class="wx-sum" id="dr-sum">Not built yet</span></summary>
       <div class="wx-panel-in">
@@ -1346,6 +1348,8 @@ td.map-cell{ width:60px; text-align:center; }
         <div class="wc-credit">Webcams provided by <a href="https://www.windy.com/" target="_blank" rel="noopener">windy.com</a> &mdash; <a href="https://www.windy.com/webcams/add" target="_blank" rel="noopener">add a webcam</a>. Distances are from the site&rsquo;s ZIP code.</div>
       </div>
     </details>
+    </div><!-- /svc-brief -->
+    <div id="svc-services" hidden>
     <div class="vc-bar">
       <label style="font-size:11px;color:var(--ink-muted);text-transform:uppercase;letter-spacing:0.04em;">Sites
         <select id="ct-scope">
@@ -1379,7 +1383,6 @@ td.map-cell{ width:60px; text-align:center; }
       <button class="ct-btn" id="ct-bulk-delete" type="button" style="color:#c0392b" title="Delete the checked sites' requests for this service">Delete selected requests</button>
       <button class="ct-btn" id="ct-bulk-clear" type="button">Clear</button>
     </div>
-    <div class="ct-tabs" id="ct-tabs" style="margin-top:12px"><button type="button" class="sub-tab active" id="ct-tab-active" data-t="active">Services</button><button type="button" class="sub-tab" id="ct-tab-billing" data-t="billing" title="Completed services that have been pushed to billing">In billing</button></div>
     <div class="ct-kpis" id="ct-kpis" style="margin-top:12px"></div>
     <div class="table-wrap" style="margin-top:10px">
       <table class="ct-table">
@@ -1391,6 +1394,7 @@ td.map-cell{ width:60px; text-align:center; }
       </table>
     </div>
     <div class="vc-note">A site shows up here once it reaches the stage picked under &ldquo;Sites&rdquo;. Start a service with <b>+ New service</b>: it creates one request per site (saved to the 26/27 Snow PBR Tracker sheet), then <b>Email vendors</b> drafts one email per vendor listing their sites. Update the status as vendors report in; Dispatched / On Site / Completed times stamp themselves.</div>
+    </div><!-- /svc-services -->
   </div>
 </div><!-- /view-contracted -->
 
@@ -6380,7 +6384,14 @@ td.map-cell{ width:60px; text-align:center; }
   let ctShownKeys = [];       // selection keys of the rows currently shown
   let ctFlash = '';           // message kept in the banner (e.g. after a bulk push)
   let ctStatusFilter = '';
-  let ctTab = 'active';       // 'active' = everything still being worked, 'billing' = Completed and already pushed to billing
+  let svcView = 'brief'; try { const v = localStorage.getItem('fdiSvcViewV1'); if (v === 'services' || v === 'billing') svcView = v; } catch(e){}   // which Service sub-tab: brief | services | billing
+  let ctTab = svcView === 'billing' ? 'billing' : 'active';       // 'active' = everything still being worked, 'billing' = Completed and already pushed to billing
+  function svcApply(){
+    const b = document.getElementById('svc-brief'), sv = document.getElementById('svc-services'); if (!b || !sv) return;
+    b.hidden = svcView !== 'brief'; sv.hidden = svcView === 'brief';
+    [['ct-tab-brief', 'brief'], ['ct-tab-active', 'services'], ['ct-tab-billing', 'billing']].forEach(([id, v]) => { const e = document.getElementById(id); if (e) e.classList.toggle('active', svcView === v); });
+  }
+  function svcShow(v){ svcView = v; try { localStorage.setItem('fdiSvcViewV1', v); } catch(e){} const t = v === 'billing' ? 'billing' : 'active'; if (v !== 'brief' && t !== ctTab){ ctTab = t; ctStatusFilter = ''; ctSel.clear(); ctRender(); } else svcApply(); }
   const ctInBilling = q => !!q && q.status === 'Completed' && !!q.pushedAt;
   const ctSel = new Set();    // normalized store numbers checked in the table
   let ctScope = 'full'; try { ctScope = localStorage.getItem(CT_SCOPE_KEY) || 'full'; } catch(e){}
@@ -7187,8 +7198,7 @@ td.map-cell{ width:60px; text-align:center; }
     if (ctViewAll){ const en = new Set(allEligible.map(r => normStore(r.store))); ctReqs.forEach(q => { if (en.has(normStore(q.store)) && counts[q.status] !== undefined && !ctInBilling(q)) counts[q.status]++; }); }
     else allEligible.forEach(r => { const q = ctStorm ? ctReqFor(r, ctStorm) : null; if (q && ctInBilling(q)) return; if (q && counts[q.status] !== undefined) counts[q.status]++; else if (!q) none++; });
     const enAll = new Set(allEligible.map(r => normStore(r.store))); const nBill = ctReqs.filter(q => enAll.has(normStore(q.store)) && ctInBilling(q)).length;
-    { const tA = document.getElementById('ct-tab-active'), tB = document.getElementById('ct-tab-billing');
-      if (tA && tB){ tA.classList.toggle('active', ctTab === 'active'); tB.classList.toggle('active', ctTab === 'billing'); tB.textContent = 'In billing (' + nBill + ')'; }
+    { const tB = document.getElementById('ct-tab-billing'); if (tB) tB.textContent = 'In billing (' + nBill + ')'; svcApply();
       document.getElementById('ct-kpis').style.display = ctTab === 'billing' ? 'none' : ''; }
     const kp = CT_STATUSES.filter(s => s !== 'Cancelled').map(s => [s, counts[s], s]);
     document.getElementById('ct-kpis').innerHTML = kp.map(([k, n, l]) => `<div class="ct-kpi s-${escapeHtml(k.replace(/\s+/g, ''))}${ctStatusFilter === k && k ? ' on' : ''}" data-f="${escapeHtml(k)}"><div class="n">${n}</div><div class="l">${escapeHtml(l)}</div></div>`).join('');
@@ -8072,7 +8082,7 @@ td.map-cell{ width:60px; text-align:center; }
       const go = id => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
       if (act === 'wx-high' || act === 'wx-none'){ const p = document.getElementById('wx-panel'); if (p) p.open = true; wxRiskFilter = act === 'wx-high' ? 'alert' : ''; wxRender(); go('wx-panel'); }
       else if (act === 'cams'){ const p = document.getElementById('wc-panel'); if (p) p.open = true; go('wc-panel'); }
-      else if (act === 'svc') go('ct-kpis');
+      else if (act === 'svc'){ svcShow('services'); go('ct-kpis'); }
       else if (act === 'inbox') go('dr-inbox');
       else if (act === 'refresh') wxRefresh();
     });
@@ -8646,7 +8656,8 @@ td.map-cell{ width:60px; text-align:center; }
       const detail = document.createElement('tr'); detail.className = 'detail-row'; detail.dataset.idx = String(idx); detail.dataset.store = store; detail.dataset.view = 'sites';
       fillDetail(detail, idx, true); tr.after(detail);
     });
-    document.getElementById('ct-tabs').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (!b || b.dataset.t === ctTab) return; ctTab = b.dataset.t; ctStatusFilter = ''; ctSel.clear(); ctRender(); });
+    document.getElementById('ct-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.v === 'brief') svcShow('brief'); else if (b.dataset.t) svcShow(b.dataset.t === 'billing' ? 'billing' : 'services'); });
+    svcApply();
     document.getElementById('ct-storm').addEventListener('change', e => { ctViewAll = e.target.value === '__ALL__'; if (!ctViewAll) ctStorm = e.target.value; ctStatusFilter = ''; ctSel.clear(); ctFlash = ''; ctRender(); });
     ['ct-pm', 'ct-region'].forEach(id => document.getElementById(id).addEventListener('change', ctRender));
     document.getElementById('ct-search').addEventListener('input', ctRender);
