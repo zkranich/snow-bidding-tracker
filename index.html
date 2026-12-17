@@ -6752,7 +6752,7 @@ td.map-cell{ width:60px; text-align:center; }
   async function blArSend(list){
     if (!SMARTSHEET_WORKER_URL) return { skipped: true };
     const items = list.filter(q => String(q.projectNo || '').trim()).map(q => { const site = rows.find(x => normStore(x.store) === normStore(q.store)) || {};
-      return { projectNo: q.projectNo, store: q.store, storm: q.storm, stormDate: q.stormDate, fdiAmount: q.fdiAmount, vendorCost: q.vendorCost, vendor: q.vendor || site.vendor2627 || '', customer: site.customer || '', address: q.address || site.address || '', workOrder: q.workOrder || '', vendorInvoice: q.vendorInvoice || '' }; });
+      return { projectNo: q.projectNo, store: q.store, storm: q.storm, stormDate: q.stormDate, fdiAmount: q.fdiAmount, vendorCost: q.vendorCost, vendor: q.vendor || site.vendor2627 || '', customer: site.customer || '', address: q.address || site.address || '', workOrder: q.workOrder || '', vendorInvoice: q.vendorInvoice || '', notes: q.notes || '' }; });
     if (!items.length) return { error: 'no project number on ' + (list.length === 1 ? 'this service' : 'these services') };
     try {
       const resp = await fetch(ctBase() + '/ar-push', { method: 'POST', headers: ctHdr({ 'Content-Type': 'application/json' }), body: JSON.stringify({ items }) });
