@@ -1283,7 +1283,8 @@ td.map-cell{ width:60px; text-align:center; }
       <button type="button" class="ct-btn" id="bl-csv">Download CSV</button>
     </div>
     <details class="bm-wrap" id="bl-outlook" open style="margin-top:12px"><summary><b>Monthly outlook</b> <span id="bl-outlook-sum"></span></summary><div id="bl-outlook-body" style="margin-top:10px"></div></details>
-    <div id="bl-body" style="margin-top:12px"></div>
+    <div id="bl-search-row" style="margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input type="search" id="bl-search" placeholder="Search billing: store #, project #, address, customer, vendor, invoice…" autocomplete="off" style="flex:1 1 280px;min-width:200px;max-width:520px;padding:8px 12px;border:1px solid var(--line,var(--border));border-radius:10px;background:var(--surface,#fff);color:var(--ink,inherit);font:inherit;font-size:13px"><span id="bl-search-note" style="font-size:12px;color:var(--ink-muted)"></span></div>
+    <div id="bl-body" style="margin-top:10px"></div>
   </div>
 </div><!-- /view-billing -->
 
@@ -6778,6 +6779,14 @@ td.map-cell{ width:60px; text-align:center; }
     blConfirm = ''; scRefreshHistory(); blRender(); ctFlush().then(() => { ctRenderBanner(); });
     const k = normStore(r.store); blArSend(list).then(res => { const t = blArText(res); if (!t) return; blMsg[k] = (blMsg[k] || '') + t; try { scRefreshHistory(); } catch(e){} });
   }
+  let blQuery = '';
+  function blMatch(q){
+    const t = blQuery.trim().toLowerCase(); if (!t) return true;
+    const site = rows.find(x => normStore(x.store) === normStore(q.store)) || {};
+    const hay = [q.store, q.projectNo, q.address || site.address, site.customer, q.vendor, q.service, q.serviceItems, q.workOrder, q.ownerInvoice, q.vendorInvoice, q.notes, q.stormDate, shMdy(q.stormDate)].map(v => String(v == null ? '' : v).toLowerCase()).join(' | ');
+    return t.split(/\s+/).every(w => hay.indexOf(w) >= 0);
+  }
+  function blView(mode){ return blRows(mode).filter(blMatch); }
   function blRows(mode){
     const f = mode === 'owner' ? 'fdiAmount' : 'vendorCost';
     return ctReqs.filter(q => q.pushedAt && blAmt(q, f) > 0).sort((a, b) => String(b.pushedAt).localeCompare(String(a.pushedAt)) || String(a.projectNo || '').localeCompare(String(b.projectNo || '')));
@@ -6850,9 +6859,11 @@ td.map-cell{ width:60px; text-align:center; }
     const host = document.getElementById('bl-body'); if (!host) return;
     document.getElementById('bl-tab-owner').classList.toggle('active', blMode === 'owner'); document.getElementById('bl-tab-sub').classList.toggle('active', blMode === 'sub');
     try { blRenderMonths(document.getElementById('bl-outlook-body')); } catch(e){ console.error(e); }
-    const owner = blMode === 'owner', f = owner ? 'fdiAmount' : 'vendorCost'; const list = blRows(blMode);
+    const owner = blMode === 'owner', f = owner ? 'fdiAmount' : 'vendorCost'; const all = blRows(blMode), list = all.filter(blMatch);
     const total = list.reduce((a, q) => a + blAmt(q, f), 0);
     document.getElementById('bl-note').textContent = `${list.length} line${list.length === 1 ? '' : 's'} · ${shMoney(total)} ${owner ? '(FDI amounts only)' : '(vendor costs only)'}`;
+    { const sn = document.getElementById('bl-search-note'); if (sn) sn.textContent = blQuery.trim() ? `${list.length} of ${all.length} line${all.length === 1 ? '' : 's'} match` : ''; }
+    if (all.length && !list.length){ host.innerHTML = `<div class="sh-empty">No ${owner ? 'owner' : 'sub'} billing lines match “${escapeHtml(blQuery.trim())}”.</div>`; invUpdateBtn(); return; }
     if (!list.length){ host.innerHTML = `<div class="sh-empty">Nothing in ${owner ? 'owner' : 'sub'} billing yet. Open a contracted site, fill in its Service history amounts, and click <b>Push to billing</b>.</div>`; invUpdateBtn(); return; }
     const site = q => rows.find(x => normStore(x.store) === normStore(q.store));
     const open = list.filter(q => !q.ownerInvoice);
@@ -8716,6 +8727,7 @@ td.map-cell{ width:60px; text-align:center; }
     });
     document.getElementById('bl-tab-owner').addEventListener('click', () => { blMode = 'owner'; blRender(); });
     document.getElementById('bl-tab-sub').addEventListener('click', () => { blMode = 'sub'; blRender(); });
+    document.getElementById('bl-search').addEventListener('input', e => { blQuery = e.target.value; blRender(); });
     document.getElementById('bl-csv').addEventListener('click', blCsv);
     document.getElementById('bl-ar').addEventListener('click', async () => {
       const b = document.getElementById('bl-ar'), note = document.getElementById('bl-note'); const list = blRows('owner');
@@ -8729,8 +8741,8 @@ td.map-cell{ width:60px; text-align:center; }
     document.getElementById('inv-cancel').addEventListener('click', () => { document.getElementById('inv-back').hidden = true; });
     document.addEventListener('change', e => {
       const t = e.target; if (!t.classList) return;
-      if (t.classList.contains('bl-chk')){ const tr = t.closest('tr'); const q = ctReqs.find(x => (tr.dataset.rid && String(x.rowId) === tr.dataset.rid) || (tr.dataset.key && x.key === tr.dataset.key)); if (!q) return; if (t.checked) blSel.add(blKey(q)); else blSel.delete(blKey(q)); invUpdateBtn(); const all = document.querySelector('.bl-chk-all'); if (all){ const open = blRows('owner').filter(x => !x.ownerInvoice); all.checked = open.length > 0 && open.every(x => blSel.has(blKey(x))); } }
-      else if (t.classList.contains('bl-chk-all')){ blRows('owner').filter(x => !x.ownerInvoice).forEach(x => { if (t.checked) blSel.add(blKey(x)); else blSel.delete(blKey(x)); }); blRender(); }
+      if (t.classList.contains('bl-chk')){ const tr = t.closest('tr'); const q = ctReqs.find(x => (tr.dataset.rid && String(x.rowId) === tr.dataset.rid) || (tr.dataset.key && x.key === tr.dataset.key)); if (!q) return; if (t.checked) blSel.add(blKey(q)); else blSel.delete(blKey(q)); invUpdateBtn(); const all = document.querySelector('.bl-chk-all'); if (all){ const open = blView('owner').filter(x => !x.ownerInvoice); all.checked = open.length > 0 && open.every(x => blSel.has(blKey(x))); } }
+      else if (t.classList.contains('bl-chk-all')){ blView('owner').filter(x => !x.ownerInvoice).forEach(x => { if (t.checked) blSel.add(blKey(x)); else blSel.delete(blKey(x)); }); blRender(); }
     });
     document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('button.bl-inv-print'); if (b){ e.stopPropagation(); invReprint(b.dataset.no); } });
     document.getElementById('ct-email-vendors').addEventListener('click', () => {
