@@ -6628,7 +6628,7 @@ td.map-cell{ width:60px; text-align:center; }
     let list = []; try { list = serviceHistoryRows(r); } catch(e){}
     if (!list.length) return '<div class="sh-empty">No services logged for this site yet. Use <b>Create new service</b> above to add one.</div>';
     const sum = f => list.reduce((a, q) => a + (shNum(q[f]) || 0), 0);
-    const money = (q, f) => `<span class="sh-money">$<input class="sh-in" data-f="${f}" inputmode="decimal" value="${escapeHtml(q[f] || '')}" placeholder="—"${q.pushedAt ? ' readonly title="Already pushed to billing"' : ''}></span>`;
+    const money = (q, f) => `<span class="sh-money">$<input class="sh-in" data-f="${f}" inputmode="decimal" value="${escapeHtml(q[f] || '')}" placeholder="—"${q.ownerInvoice ? ' readonly title="On owner invoice #' + escapeHtml(q.ownerInvoice) + ' — click Undo in Billing to change"' : (q.pushedAt ? ' title="Already pushed to billing — changes update Billing but not rows already sent to AR"' : '')}></span>`;
     return `<div class="sh-sum">${list.length} service${list.length === 1 ? '' : 's'} logged &middot; FDI ${shMoney(sum('fdiAmount'))} &middot; Vendor ${shMoney(sum('vendorCost'))}</div>
       <table class="sh-table sh-hist"><thead><tr><th>Project #</th><th>Request date</th><th>Service date</th><th>Service</th><th>Vendor</th><th>FDI Amount</th><th>Vendor Cost</th><th>Work Order #</th><th>Vendor Invoice #</th><th>Notes</th><th>Billing</th><th></th></tr></thead><tbody>`
       + list.map(q => `<tr data-rid="${q.rowId == null ? '' : escapeHtml(String(q.rowId))}" data-key="${escapeHtml(q.key || '')}"><td class="sh-pn">${escapeHtml(q.projectNo || '')}</td><td>${escapeHtml(shReqDate(q))}</td><td><input type="date" class="sh-in sh-date" data-f="stormDate" value="${/^\d{4}-\d{2}-\d{2}/.test(String(q.stormDate || '')) ? escapeHtml(String(q.stormDate).slice(0, 10)) : ''}" title="Click to change the service date">${q.pushedAt ? `<div class="sh-bl"><span class="sh-pushed" title="Pushed to owner + sub billing">Pushed to billing ${escapeHtml(shMdy(q.pushedAt))}</span></div>` : ''}</td><td>${escapeHtml(q.serviceItems || q.service || '')}${q.serviceItems && q.service ? `<div class="sh-items">${escapeHtml(q.service)}</div>` : ''}</td><td>${escapeHtml(q.vendor || '')}</td><td>${money(q, 'fdiAmount')}</td><td>${money(q, 'vendorCost')}</td><td><input class="sh-in sh-wo" data-f="workOrder" value="${escapeHtml(q.workOrder || '')}" placeholder="WO #"></td><td><input class="sh-in sh-vi" data-f="vendorInvoice" value="${escapeHtml(q.vendorInvoice || '')}" placeholder="Invoice #"></td><td><textarea class="sh-in sh-notes" data-f="notes" rows="1" placeholder="Add a note…">${escapeHtml(q.notes || '')}</textarea></td><td>${q.pushedAt ? '<span class="sh-pushed" title="Already in owner + sub billing">&#10003; In billing</span>' : `<button type="button" class="ct-btn sh-push-one" style="white-space:nowrap;padding:5px 10px"${blPending(q) ? '' : ' disabled'} title="${blPending(q) ? 'Send just this service to owner + sub billing' : 'Add an FDI amount or vendor cost first'}">Push to billing</button>`}</td><td style="white-space:nowrap"><button type="button" class="ct-btn sh-edit" title="Edit every detail of this service" style="padding:5px 10px">Edit</button> <button type="button" class="ct-btn sh-del" title="Delete this service" style="padding:5px 10px;color:#c0392b">Delete</button></td></tr>`).join('')
@@ -6674,7 +6674,7 @@ td.map-cell{ width:60px; text-align:center; }
   function svcEditOpen(q){
     let back = document.getElementById('svc-edit-back');
     if (!back){ back = document.createElement('div'); back.className = 'as-back'; back.id = 'svc-edit-back'; back.style.zIndex = '90'; back.hidden = true; document.body.appendChild(back); }
-    const locked = !!q.pushedAt || !!q.ownerInvoice;
+    const locked = !!q.ownerInvoice;
     const day = v => { const d = new Date(v || ''); if (isNaN(d)) return ''; return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
     const sd = /^\d{4}-\d{2}-\d{2}/.test(String(q.stormDate || '')) ? String(q.stormDate).slice(0, 10) : '';
     const opts = (list, cur) => { const l = list.slice(); if (cur && !l.includes(cur)) l.unshift(cur); return l.map(o => `<option${o === cur ? ' selected' : ''}>${escapeHtml(o)}</option>`).join(''); };
@@ -6697,7 +6697,7 @@ td.map-cell{ width:60px; text-align:center; }
         <div><label>Vendor invoice #</label><input type="text" id="se-vi" value="${g('vendorInvoice')}"></div>
         <div class="full"><label>Notes</label><textarea id="se-notes" rows="3">${g('notes')}</textarea></div>
       </div>
-      ${locked ? `<p class="as-sub" style="margin:8px 0 0">${q.ownerInvoice ? 'On owner invoice #' + escapeHtml(q.ownerInvoice) : 'Already pushed to billing'} &mdash; the amounts are locked. Undo it in Billing to change them.</p>` : ''}
+      ${locked ? `<p class="as-sub" style="margin:8px 0 0">On owner invoice #${escapeHtml(q.ownerInvoice)} &mdash; the amounts are locked. Undo it in Billing to change them.</p>` : (q.pushedAt ? `<p class="as-sub" style="margin:8px 0 0">Already pushed to billing &mdash; changing the amounts updates Billing and the Monthly outlook, but rows already sent to Accounts Receivable keep the old amounts.</p>` : '')}
       <div id="se-msg" class="as-sub" style="color:#b91c1c;margin:8px 0 0"></div>
       <div class="as-actions"><button type="submit" id="se-save" style="background:var(--accent,#1c6e8c);border-color:var(--accent,#1c6e8c);color:#fff">Save changes</button><button type="button" id="se-cancel">Cancel</button></div>
     </form>`;
@@ -7175,7 +7175,7 @@ td.map-cell{ width:60px; text-align:center; }
   }
   // Drop-down under a service row: FDI side, vendor side (cost + invoice paired), notes
   function ctDetailHtml(q, ns, r){
-    const m = (f, ph) => `<span class="sh-money">$<input class="sh-in" data-f="${f}" inputmode="decimal" value="${escapeHtml(q[f] || '')}" placeholder="${ph}"${q.pushedAt ? ' readonly title="Already pushed to billing"' : ''}></span>`;
+    const m = (f, ph) => `<span class="sh-money">$<input class="sh-in" data-f="${f}" inputmode="decimal" value="${escapeHtml(q[f] || '')}" placeholder="${ph}"${q.ownerInvoice ? ' readonly title="On owner invoice #' + escapeHtml(q.ownerInvoice) + ' — click Undo in Billing to change"' : (q.pushedAt ? ' title="Already pushed to billing — changes update Billing but not rows already sent to AR"' : '')}></span>`;
     return `<tr class="ct-detail-row" data-rid="${q.rowId == null ? '' : escapeHtml(String(q.rowId))}" data-key="${escapeHtml(q.key || '')}" data-dstore="${escapeHtml(ctOpenKey(ns, q))}"><td colspan="10"><div class="ct-dgrid">
       <div class="ct-dgroup"><h4>FDI / project</h4>
         <div class="ct-drow"><label>FDI amount</label>${m('fdiAmount', 'from contract')}</div>
@@ -7187,7 +7187,7 @@ td.map-cell{ width:60px; text-align:center; }
       <div class="ct-dgroup ct-dnotes"><h4>Contract parameters to bill</h4>${ctParamsHtml(q, r)}</div>
       ${q.status === 'Completed' ? `<div class="ct-dgroup ct-dnotes ct-dpush"><h4>Billing</h4>${ctPushHtml(q)}<span class="ct-dnote-pushed" style="margin-left:10px">${q.pushedAt ? '' : 'Completed — send the amounts above to owner billing and sub billing.'}</span></div>` : ''}
       <div class="ct-dgroup ct-dnotes ct-dfiles" data-rid="${q.rowId == null ? '' : escapeHtml(String(q.rowId))}"><h4>Invoices &amp; photos</h4><div class="svc-body">${svcFilesInner(q)}</div></div>
-      <div class="ct-dgroup ct-dnotes"><h4>Notes</h4><textarea class="sh-in sh-notes" data-f="notes" rows="2" placeholder="Special requests, what happened…">${escapeHtml(q.notes || '')}</textarea>${q.pushedAt ? `<div class="ct-dnote-pushed">Pushed to billing ${escapeHtml(ctFmt(q.pushedAt))} — amounts are locked.</div>` : ''}</div>
+      <div class="ct-dgroup ct-dnotes"><h4>Notes</h4><textarea class="sh-in sh-notes" data-f="notes" rows="2" placeholder="Special requests, what happened…">${escapeHtml(q.notes || '')}</textarea>${q.pushedAt ? `<div class="ct-dnote-pushed">Pushed to billing ${escapeHtml(ctFmt(q.pushedAt))}${q.ownerInvoice ? ' — on owner invoice #' + escapeHtml(q.ownerInvoice) + ', amounts are locked.' : ' — you can still edit the amounts; Billing updates, AR rows already sent do not.'}</div>` : ''}</div>
     </div></td></tr>`;
   }
   // Date & time column: the service date, then the time of the latest thing that happened (requested / sent / on site / completed)
@@ -7809,7 +7809,6 @@ td.map-cell{ width:60px; text-align:center; }
       window.__wxErrors = errors;
     } catch(e){ wxState = 'error'; wxMsg = (e && e.message) || String(e); }
     wxBusy = false; wxRender(); try { if (window.__wxCamRedraw) window.__wxCamRedraw(); } catch(e){}
-    try { drInboxLoad(true); } catch(e){}
   }
   const wxFmtT = t => { if (!t) return '—'; const d = new Date(t); return d.toLocaleDateString('en-US', { weekday: 'short' }) + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric' }); };
   const wxIn = v => v >= 0.05 ? v.toFixed(1) + '"' : v > 0 ? 'trace' : '—';
@@ -8038,8 +8037,6 @@ td.map-cell{ width:60px; text-align:center; }
     if (wxState === 'error'){ sum.className = 'wx-sum'; sum.textContent = 'Couldn’t reach weather services'; note.textContent = ''; body.innerHTML = `<div class="sh-empty">Couldn’t reach the weather services (${escapeHtml(wxMsg)}). Click <b>Refresh</b> to try again.</div>`; return; }
     if (wxState === 'idle'){ sum.className = 'wx-sum'; sum.textContent = 'Not built yet'; note.textContent = ''; body.innerHTML = '<div class="sh-empty">Building today’s report… (or click <b>Refresh</b>).</div>'; return; }
     const D = drCompute(), N = drNarrate(D), c = D.counts;
-    if (drInbox.state === 'ok' && drInbox.items.length){ const it = drInbox.items, k = x => it.filter(y => y.cat === x).length, u = it.filter(y => y.urgent).length; N.att.unshift({ i: '&#9993;', t: `${drPl(it.length, 'email')} waiting on your reply${u ? ' (' + u + ' urgent)' : ''}`, d: `${k('push')} push/service · ${k('billing')} invoice/billing${k('other') ? ' · ' + k('other') + ' other' : ''}`, act: 'inbox', btn: 'See emails' }); N.att = N.att.filter(a => a.t !== 'Nothing flagged'); }
-    N.mail = drInbox.state === 'ok' ? drInbox.items : [];
     sum.className = 'wx-sum on'; sum.innerHTML = `<span class="wx-pill wx-alert">${c.alert} High</span> <span class="wx-pill wx-watch">${c.watch} Watch</span> <span class="wx-pill wx-low">${c.low} Low</span>`;
     note.textContent = `${D.w.label} · ${D.list.length} ${(document.getElementById('wx-scope') || {}).value === 'all' ? 'active' : 'contracted'} sites · forecast checked ${new Date(wxAt).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })} · counts are for this window, the Weather panel below covers 48 hours`;
     const kpi = (cls, n, l) => `<div class="dr-kpi ${cls}"><b>${n}</b><span>${l}</span></div>`;
@@ -8065,7 +8062,6 @@ td.map-cell{ width:60px; text-align:center; }
       + `<div class="dr-kpis">${kp}</div>`
       + `<div class="dr-two"><div class="dr-card"><h4>Incoming: when it hits</h4><div class="dr-pad">${tl}</div></div><div class="dr-card"><h4>What to expect</h4><div class="dr-pad"><ul class="dr-ul">${N.bullets.map(b => li(b)).join('')}</ul></div></div></div>`
       + `<div class="dr-card" style="margin-top:12px"><h4>Situation by region</h4><div style="overflow-x:auto">${tbl}</div></div>`
-      + drInboxCard()
       + `<div class="dr-two dr-two-b"><div class="dr-card"><h4>Decisions &amp; actions for you</h4><div class="dr-pad"><ul class="dr-ul">${N.att.map(b => li(b, true)).join('')}</ul></div></div><div class="dr-card"><h4>Readiness (service board)</h4><div class="dr-pad">${brd}</div></div></div><div class="dr-card" style="margin-top:12px"><h4>Outlook</h4><div class="dr-pad dr-ols">${outlook}</div></div>`
       + '<div class="dr-foot">Sources: National Weather Service forecast grids and alerts, Open-Meteo model. Where the two disagree, the higher snow total is used.' + drCross(D) + '</div>';
     window.__drText = drText(D, N);
@@ -8687,7 +8683,7 @@ td.map-cell{ width:60px; text-align:center; }
         svcSetDate(q, v); try { scRefreshHistory(); } catch(x){} try { ctRender(); } catch(x){} ctFlush().then(ctRenderBanner); return;
       }
       ctSetField(q, f, v);
-      if (f === 'fdiAmount' || f === 'vendorCost'){ try { scRefreshFin(); } catch(x){} }
+      if (f === 'fdiAmount' || f === 'vendorCost'){ try { scRefreshFin(); } catch(x){} if (q.pushedAt){ try { blRender(); } catch(x){} } }
       { const p1 = tr.querySelector('.sh-push-one'); if (p1){ p1.disabled = !blPending(q); p1.title = p1.disabled ? 'Add an FDI amount or vendor cost first' : 'Send just this service to owner + sub billing'; } }
       const blk = el.closest('.sh-block'); const sumEl = blk && blk.querySelector('.sh-sum');
       if (sumEl){ const store = blk.dataset.store; const lst = ctReqs.filter(x => normStore(x.store) === store); const sm = k => lst.reduce((a, x) => a + (shNum(x[k]) || 0), 0); sumEl.innerHTML = `${lst.length} service${lst.length === 1 ? '' : 's'} logged &middot; FDI ${shMoney(sm('fdiAmount'))} &middot; Vendor ${shMoney(sm('vendorCost'))}`; }
